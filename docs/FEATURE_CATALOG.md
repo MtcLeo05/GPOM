@@ -603,21 +603,18 @@ Key config:
 gpom.architecturecraft.fastShapeLighting=true
 gpom.architecturecraft.accurateHitboxes=true
 gpom.architecturecraft.parentMaterialOcclusion.enabled=false
-gpom.architecturecraft.additionalSawbenchMaterials.enabled=true
-gpom.architecturecraft.additionalSawbenchMaterials.allowlist=enderio:block_fused_glass,enderio:block_fused_quartz
 gpom.blockcraftery.accurateHitboxes=true
 gpom.blockcraftery.parentMaterialOcclusion.enabled=true
 gpom.blockcraftery.modelRenderLayerCompat=true
-gpom.blockcraftery.doubleSlopes.enabled=true
 ```
 
 Capabilities:
 
 - Blockcraftery accurate hitboxes and copied-material occlusion/side-render behavior.
 - ArchitectureCraft accurate hitboxes and optional parent-material occlusion.
-- ArchitectureCraft sawbench material allowlist for safe non-opaque non-tile blocks, covering EnderIO fused/quite-clear glass without a hard EnderIO dependency.
+- Improved Legacy owns ArchitectureCraft sawbench material support. GPOM retains hitbox and rendering compatibility.
 - Blockcraftery baked-model render-layer compatibility when AUSM is absent.
-- Complementary Blockcraftery double slopes with independently stored materials, full-cube collision, targeted half editing, and recoverable two-frame/two-material drops.
+- Improved Legacy owns complementary Blockcraftery double slopes with independently stored materials and recoverable drops.
 - ArchitectureCraft fast shape lighting when AUSM is absent.
 - Blockcraftery/Mystical Lib startup ownership is handled by lifecycle/registry denylists, not by the model-layer patch; the model patch remains optional and no-ops when Blockcraftery is absent.
 - GPOM detects AUSM through classpath resource checks without a hard dependency.

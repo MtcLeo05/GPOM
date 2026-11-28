@@ -120,24 +120,12 @@ public final class BlockcrafteryRenderCompat {
             List<BakedQuad> result
     ) {
         IBlockState copied = copiedState(hostState);
-        IBlockState secondary = BlockcrafteryDoubleSlopeCompat.secondaryState(hostState);
         // BakedQuad instances retain atlas UVs.  A resource reload replaces
         // that atlas while Blockcraftery's model instance survives, so caching
         // the generated quads here turns framed slopes into arbitrary atlas
         // regions after F3+T.  Recreate the small shape list per request.
         List<BakedQuad> generated = new ArrayList<>();
         appendMaterialGeometry(model, 0, copied, hostState, side, rand, generated);
-        if (secondary != null) {
-            appendMaterialGeometry(
-                    model,
-                    1,
-                    secondary,
-                    BlockcrafteryDoubleSlopeCompat.complementaryState((IBlockState) hostState),
-                    side,
-                    rand,
-                    generated
-            );
-        }
 
         result.addAll(generated);
     }

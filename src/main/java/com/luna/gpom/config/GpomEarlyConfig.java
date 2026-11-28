@@ -243,19 +243,15 @@ public final class GpomEarlyConfig {
         DEFAULTS.setProperty("gpom.architecturecraft.fastShapeLighting", "true");
         DEFAULTS.setProperty("gpom.architecturecraft.accurateHitboxes", "true");
         DEFAULTS.setProperty("gpom.architecturecraft.parentMaterialOcclusion.enabled", "true");
-        DEFAULTS.setProperty("gpom.architecturecraft.additionalSawbenchMaterials.enabled", "true");
-        DEFAULTS.setProperty("gpom.architecturecraft.additionalSawbenchMaterials.allowlist", ARCHITECTURECRAFT_DEFAULT_ADDITIONAL_MATERIALS);
         DEFAULTS.setProperty("gpom.framed.materialStateStorage.enabled", "true");
         DEFAULTS.setProperty("gpom.buildinggadgets.framedCopyPasteCompat", "true");
         DEFAULTS.setProperty("gpom.blockcraftery.accurateHitboxes", "true");
         DEFAULTS.setProperty("gpom.blockcraftery.parentMaterialOcclusion.enabled", "true");
         DEFAULTS.setProperty("gpom.blockcraftery.modelRenderLayerCompat", "true");
-        DEFAULTS.setProperty("gpom.blockcraftery.doubleSlopes.enabled", "true");
         DEFAULTS.setProperty("gpom.journeymap.cleanupLeaks", "true");
         DEFAULTS.setProperty("gpom.journeymap.cleanupLeaksOnDimensionHandoff", "true");
         DEFAULTS.setProperty("gpom.scannable.skipRedundantConfigOreCacheRebuilds", "true");
         DEFAULTS.setProperty("gpom.scannable.skipNegativeOreCacheIds", "true");
-        DEFAULTS.setProperty("gpom.dankStorage.portablePickupSync.enabled", "true");
         DEFAULTS.setProperty("gpom.torohealth.syncCombatHealth.enabled", "true");
         DEFAULTS.setProperty("gpom.tileEntity.missingMappingSaveGuard.enabled", "true");
         DEFAULTS.setProperty("gpom.tileEntity.missingMappingSaveGuard.writeKnownFallbackIds", "true");
@@ -277,10 +273,6 @@ public final class GpomEarlyConfig {
         DEFAULTS.setProperty("gpom.sfm.lightweightSearchCache.enabled", "true");
         DEFAULTS.setProperty("gpom.sfm.lightweightSearchCache.useHeiIngredients", "true");
         DEFAULTS.setProperty("gpom.sfm.lightweightSearchCache.workers", "0");
-        DEFAULTS.setProperty("gpom.sfm.customResources.enabled", "true");
-        DEFAULTS.setProperty("gpom.sfm.customResources.botaniaMana.enabled", "true");
-        DEFAULTS.setProperty("gpom.sfm.customResources.thaumcraftAspects.enabled", "true");
-        DEFAULTS.setProperty("gpom.sfm.customResources.abyssalCraftPotentialEnergy.enabled", "true");
         DEFAULTS.setProperty("gpom.railcraftLazyItemConditions", "true");
         DEFAULTS.setProperty("gpom.railcraft.deferModuleIC2Containers", "true");
         DEFAULTS.setProperty("gpom.railcraft.deferModuleContainers", "false");
@@ -930,19 +922,15 @@ public final class GpomEarlyConfig {
                 "gpom.architecturecraft.fastShapeLighting",
                 "gpom.architecturecraft.accurateHitboxes",
                 "gpom.architecturecraft.parentMaterialOcclusion.enabled",
-                "gpom.architecturecraft.additionalSawbenchMaterials.enabled",
-                "gpom.architecturecraft.additionalSawbenchMaterials.allowlist",
                 "gpom.framed.materialStateStorage.enabled",
                 "gpom.buildinggadgets.framedCopyPasteCompat",
                 "gpom.blockcraftery.accurateHitboxes",
                 "gpom.blockcraftery.parentMaterialOcclusion.enabled",
                 "gpom.blockcraftery.modelRenderLayerCompat",
-                "gpom.blockcraftery.doubleSlopes.enabled",
                 "gpom.journeymap.cleanupLeaks",
                 "gpom.journeymap.cleanupLeaksOnDimensionHandoff",
                 "gpom.scannable.skipRedundantConfigOreCacheRebuilds",
                 "gpom.scannable.skipNegativeOreCacheIds",
-                "gpom.dankStorage.portablePickupSync.enabled",
                 "gpom.torohealth.syncCombatHealth.enabled",
                 "gpom.tileEntity.missingMappingSaveGuard.enabled",
                 "gpom.tileEntity.missingMappingSaveGuard.writeKnownFallbackIds",
@@ -960,11 +948,7 @@ public final class GpomEarlyConfig {
                 "gpom.industrialForegoing.mobCrusherTeslaUpgradeLoadGuard.enabled",
                 "gpom.sfm.lightweightSearchCache.enabled",
                 "gpom.sfm.lightweightSearchCache.useHeiIngredients",
-                "gpom.sfm.lightweightSearchCache.workers",
-                "gpom.sfm.customResources.enabled",
-                "gpom.sfm.customResources.botaniaMana.enabled",
-                "gpom.sfm.customResources.thaumcraftAspects.enabled",
-                "gpom.sfm.customResources.abyssalCraftPotentialEnergy.enabled"
+                "gpom.sfm.lightweightSearchCache.workers"
         );
         writeSection(writer, "Railcraft Deferrals", "Exact-version startup deferrals for Railcraft 12.1.0-beta-8 module/container initialization.",
                 "gpom.railcraftLazyItemConditions",
@@ -1487,10 +1471,6 @@ public final class GpomEarlyConfig {
                 return "Replaces ArchitectureCraft shape ray tracing with a GPOM-safe collision-box ray trace and preserves the selected sub-box for outlines. No-op when ArchitectureCraft is absent.";
             case "gpom.architecturecraft.parentMaterialOcclusion.enabled":
                 return "Lets ArchitectureCraft shapes answer side-render checks as their base material. Experimental; disabled by default because it can over-darken ambient occlusion on partial framed geometry.";
-            case "gpom.architecturecraft.additionalSawbenchMaterials.enabled":
-                return "Extends ArchitectureCraft's sawbench material filter with a registry allowlist for safe non-opaque non-tile blocks such as EnderIO fused glass. Original ArchitectureCraft accepted materials remain accepted.";
-            case "gpom.architecturecraft.additionalSawbenchMaterials.allowlist":
-                return "Comma-separated block registry ids additionally allowed as ArchitectureCraft sawbench materials when the additional-materials patch is enabled. Tile-entity blocks are still rejected for save safety.";
             case "gpom.framed.materialStateStorage.enabled":
                 return "Stores a versioned GPOM material-state payload on Blockcraftery and ArchitectureCraft tiles/items so render-side compat can preserve metadata, properties, and layer hints. Disabled by default because it writes extra persistent NBT.";
             case "gpom.blockcraftery.accurateHitboxes":
@@ -1499,8 +1479,6 @@ public final class GpomEarlyConfig {
                 return "Lets Blockcraftery copied-block cubes answer side-render and side-occlusion checks as their copied material, matching adjacent copied translucent/solid block culling. Disable only if a copied block has broken side-render logic.";
             case "gpom.blockcraftery.modelRenderLayerCompat":
                 return "Rewrites Blockcraftery copied-block model layer checks to use Forge canRenderInLayer. Automatically skipped when AUSM is installed, because AUSM owns shader render-layer routing.";
-            case "gpom.blockcraftery.doubleSlopes.enabled":
-                return "Allows two complementary Blockcraftery framed slopes to share one block and carry independent materials. The optional second half is stored in GPOM NBT and no-ops when Blockcraftery is absent.";
             case "gpom.journeymap.cleanupLeaks":
                 return "Reflectively clears JourneyMap client world/task/chunk/render caches on client world unload and disconnect. Minecraft loadWorld handoff cleanup is gated by gpom.journeymap.cleanupLeaksOnDimensionHandoff. No-op when JourneyMap is absent.";
             case "gpom.journeymap.cleanupLeaksOnDimensionHandoff":
@@ -1509,8 +1487,6 @@ public final class GpomEarlyConfig {
                 return "Skips Scannable's expensive ore lookup rebuild when the server sends settings identical to the client settings already applied.";
             case "gpom.scannable.skipNegativeOreCacheIds":
                 return "Skips negative Scannable ore-cache block state ids before they reach BitSet.set, avoiding client disconnect crashes during cache rebuilds. No-op when Scannable is absent.";
-            case "gpom.dankStorage.portablePickupSync.enabled":
-                return "Allows Dank Storage portable danks to keep auto-pickup active while their GUI is open and refreshes the open container from the item NBT before slot sync. No-op when Dank Storage is absent.";
             case "gpom.torohealth.syncCombatHealth.enabled":
                 return "Sends a tiny server-to-attacker health packet after combat damage so ToroHealth's top-left target bar does not keep stale client health at range. No-op when ToroHealth is absent.";
             case "gpom.tileEntity.missingMappingSaveGuard.enabled":
@@ -1553,14 +1529,6 @@ public final class GpomEarlyConfig {
                 return "Uses HEI's full ItemStack ingredient list as the SFM search source so item variants are preserved; false falls back to creative-tab entries.";
             case "gpom.sfm.lightweightSearchCache.workers":
                 return "Worker count for GPOM's SFM search index builder. 0 chooses a conservative bounded value.";
-            case "gpom.sfm.customResources.enabled":
-                return "Master switch for GPOM's custom SFM resource integrations. Disable to skip all GPOM resource types and providers while keeping unrelated SFM fixes available.";
-            case "gpom.sfm.customResources.botaniaMana.enabled":
-                return "Adds SFM botania_mana resource support for block mana pools and compatible Botania mana blocks. Requires the master switch, SFM, and Botania.";
-            case "gpom.sfm.customResources.thaumcraftAspects.enabled":
-                return "Adds SFM aspect resource support for Thaumcraft essentia containers. Requires the master switch, SFM, and Thaumcraft.";
-            case "gpom.sfm.customResources.abyssalCraftPotentialEnergy.enabled":
-                return "Adds SFM abyssalcraft_pe resource support for AbyssalCraft PE-capable blocks. Requires the master switch, SFM, and AbyssalCraft.";
             case "gpom.railcraftLazyItemConditions":
                 return "Defers Railcraft item condition initialization until first use instead of during module setup.";
             case "gpom.railcraft.deferModuleIC2Containers":
@@ -2260,18 +2228,14 @@ public final class GpomEarlyConfig {
         copySystemPropertyIfAbsent("gpom.architecturecraft.fastShapeLighting");
         copySystemPropertyIfAbsent("gpom.architecturecraft.accurateHitboxes");
         copySystemPropertyIfAbsent("gpom.architecturecraft.parentMaterialOcclusion.enabled");
-        copySystemPropertyIfAbsent("gpom.architecturecraft.additionalSawbenchMaterials.enabled");
-        copySystemPropertyIfAbsent("gpom.architecturecraft.additionalSawbenchMaterials.allowlist");
         copySystemPropertyIfAbsent("gpom.buildinggadgets.framedCopyPasteCompat");
         copySystemPropertyIfAbsent("gpom.blockcraftery.accurateHitboxes");
         copySystemPropertyIfAbsent("gpom.blockcraftery.parentMaterialOcclusion.enabled");
         copySystemPropertyIfAbsent("gpom.blockcraftery.modelRenderLayerCompat");
-        copySystemPropertyIfAbsent("gpom.blockcraftery.doubleSlopes.enabled");
         copySystemPropertyIfAbsent("gpom.journeymap.cleanupLeaks");
         copySystemPropertyIfAbsent("gpom.journeymap.cleanupLeaksOnDimensionHandoff");
         copySystemPropertyIfAbsent("gpom.scannable.skipRedundantConfigOreCacheRebuilds");
         copySystemPropertyIfAbsent("gpom.scannable.skipNegativeOreCacheIds");
-        copySystemPropertyIfAbsent("gpom.dankStorage.portablePickupSync.enabled");
         copySystemPropertyIfAbsent("gpom.torohealth.syncCombatHealth.enabled");
         copySystemPropertyIfAbsent("gpom.tileEntity.missingMappingSaveGuard.enabled");
         copySystemPropertyIfAbsent("gpom.tileEntity.missingMappingSaveGuard.writeKnownFallbackIds");
@@ -2293,10 +2257,6 @@ public final class GpomEarlyConfig {
         copySystemPropertyIfAbsent("gpom.sfm.lightweightSearchCache.enabled");
         copySystemPropertyIfAbsent("gpom.sfm.lightweightSearchCache.useHeiIngredients");
         copySystemPropertyIfAbsent("gpom.sfm.lightweightSearchCache.workers");
-        copySystemPropertyIfAbsent("gpom.sfm.customResources.enabled");
-        copySystemPropertyIfAbsent("gpom.sfm.customResources.botaniaMana.enabled");
-        copySystemPropertyIfAbsent("gpom.sfm.customResources.thaumcraftAspects.enabled");
-        copySystemPropertyIfAbsent("gpom.sfm.customResources.abyssalCraftPotentialEnergy.enabled");
     }
 
     private static void copyOptionalSystemProperty(String key) {
@@ -2642,21 +2602,9 @@ public final class GpomEarlyConfig {
         return Math.max(0, intValue("gpom.sfm.lightweightSearchCache.workers", 0));
     }
 
-    public static boolean sfmCustomResourcesEnabled() {
-        return booleanValue("gpom.sfm.customResources.enabled");
-    }
 
-    public static boolean sfmCustomBotaniaManaEnabled() {
-        return sfmCustomResourcesEnabled() && booleanValue("gpom.sfm.customResources.botaniaMana.enabled");
-    }
 
-    public static boolean sfmCustomThaumcraftAspectsEnabled() {
-        return sfmCustomResourcesEnabled() && booleanValue("gpom.sfm.customResources.thaumcraftAspects.enabled");
-    }
 
-    public static boolean sfmCustomAbyssalCraftPotentialEnergyEnabled() {
-        return sfmCustomResourcesEnabled() && booleanValue("gpom.sfm.customResources.abyssalCraftPotentialEnergy.enabled");
-    }
 
     public static boolean industrialForegoingMobCrusherTeslaUpgradeLoadGuardEnabled() {
         return booleanValue("gpom.industrialForegoing.mobCrusherTeslaUpgradeLoadGuard.enabled");
@@ -2750,13 +2698,7 @@ public final class GpomEarlyConfig {
         return booleanValue("gpom.architecturecraft.parentMaterialOcclusion.enabled");
     }
 
-    public static boolean architectureCraftAdditionalSawbenchMaterialsEnabled() {
-        return booleanValue("gpom.architecturecraft.additionalSawbenchMaterials.enabled");
-    }
 
-    public static Set<String> architectureCraftAdditionalSawbenchMaterialAllowlist() {
-        return setValue("gpom.architecturecraft.additionalSawbenchMaterials.allowlist");
-    }
 
     public static boolean abyssalCraftTieredAltarDimensionsEnabled() {
         return booleanValue("gpom.abyssalcraft.tieredAltarDimensions.enabled");
@@ -2807,9 +2749,6 @@ public final class GpomEarlyConfig {
         return booleanValue("gpom.blockcraftery.modelRenderLayerCompat");
     }
 
-    public static boolean blockcrafteryDoubleSlopesEnabled() {
-        return booleanValue("gpom.blockcraftery.doubleSlopes.enabled");
-    }
 
     public static boolean journeyMapCleanupLeaksEnabled() {
         return booleanValue("gpom.journeymap.cleanupLeaks");
@@ -2827,9 +2766,6 @@ public final class GpomEarlyConfig {
         return booleanValue("gpom.scannable.skipNegativeOreCacheIds");
     }
 
-    public static boolean dankStoragePortablePickupSyncEnabled() {
-        return booleanValue("gpom.dankStorage.portablePickupSync.enabled");
-    }
 
     public static boolean toroHealthCombatHealthSyncEnabled() {
         return booleanValue("gpom.torohealth.syncCombatHealth.enabled");

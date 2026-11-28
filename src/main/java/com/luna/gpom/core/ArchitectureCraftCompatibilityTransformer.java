@@ -22,18 +22,14 @@ public final class ArchitectureCraftCompatibilityTransformer implements IClassTr
     private static final String BLOCK_ARCHITECTURE = "com.elytradev.architecture.common.block.BlockArchitecture";
     private static final String BLOCK_SHAPE = "com.elytradev.architecture.common.block.BlockShape";
     private static final String RENDER_TARGET_WORLD = "com.elytradev.architecture.client.render.target.RenderTargetWorld";
-    private static final String TILE_SAWBENCH = "com.elytradev.architecture.common.tile.TileSawbench";
     private static final String HELPER = "com/luna/gpom/compat/architecturecraft/ArchitectureCraftHitboxCompat";
-    private static final String MATERIAL_HELPER = "com/luna/gpom/compat/architecturecraft/ArchitectureCraftMaterialCompat";
     private static final String RAYTRACE_DESC = "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/Vec3d;Lnet/minecraft/util/math/Vec3d;)Lnet/minecraft/util/math/RayTraceResult;";
     private static final String BOUNDING_BOX_DESC = "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/util/math/AxisAlignedBB;";
     private static final String SELECTED_BOX_DESC = "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/util/math/AxisAlignedBB;";
     private static final String SIDE_RENDER_DESC = "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/EnumFacing;)Z";
     private static final String LIGHT_VERTEX_DESC = "(Lcom/elytradev/architecture/common/helpers/Vector3;)V";
-    private static final String ACCEPTABLE_MATERIAL_DESC = "(Lnet/minecraft/block/Block;)Z";
     private static final String RENDER_MARKER = "gpom$architectureCompatRenderTargetWorld";
     private static final String BLOCK_MARKER = "gpom$architectureCompatBlock";
-    private static final String SAWBENCH_MARKER = "gpom$architectureCompatSawbench";
     private static final Set<String> FAILED_PATCHES = ConcurrentHashMap.newKeySet();
 
     @Override
@@ -66,10 +62,6 @@ public final class ArchitectureCraftCompatibilityTransformer implements IClassTr
                         true
                 );
             }
-            if (TILE_SAWBENCH.equals(className)
-                    && GpomEarlyConfig.architectureCraftAdditionalSawbenchMaterialsEnabled()) {
-                return patchTileSawbench(basicClass, className);
-            }
         } catch (Throwable ignored) {
             FAILED_PATCHES.add(className);
         }
@@ -83,16 +75,6 @@ public final class ArchitectureCraftCompatibilityTransformer implements IClassTr
         }
         replaceMethod(node, fastLightVertexMethod());
         addMarker(node, RENDER_MARKER);
-        return writeNode(node);
-    }
-
-    private static byte[] patchTileSawbench(byte[] basicClass, String className) {
-        ClassNode node = readNode(basicClass);
-        if (hasMarker(node, SAWBENCH_MARKER)) {
-            return basicClass;
-        }
-        replaceMethod(node, acceptableMaterialMethod());
-        addMarker(node, SAWBENCH_MARKER);
         return writeNode(node);
     }
 
@@ -195,21 +177,6 @@ public final class ArchitectureCraftCompatibilityTransformer implements IClassTr
                 HELPER,
                 "baseShouldSideBeRendered",
                 "(Lnet/minecraft/block/Block;" + SIDE_RENDER_DESC.substring(1),
-                false
-        ));
-        instructions.add(new InsnNode(Opcodes.IRETURN));
-        return method;
-    }
-
-    private static MethodNode acceptableMaterialMethod() {
-        MethodNode method = new MethodNode(Opcodes.ACC_PROTECTED, "isAcceptableMaterial", ACCEPTABLE_MATERIAL_DESC, null, null);
-        InsnList instructions = method.instructions;
-        instructions.add(new VarInsnNode(Opcodes.ALOAD, 1));
-        instructions.add(new MethodInsnNode(
-                Opcodes.INVOKESTATIC,
-                MATERIAL_HELPER,
-                "isAcceptableSawbenchMaterial",
-                ACCEPTABLE_MATERIAL_DESC,
                 false
         ));
         instructions.add(new InsnNode(Opcodes.IRETURN));

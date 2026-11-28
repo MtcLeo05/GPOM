@@ -136,7 +136,7 @@ public final class FramedMaterialData {
     ) {
         TileEntity tile = MinecraftMappingCompat.worldTileEntity(world, pos);
         IBlockState doubleSlopeSecondary =
-                com.luna.gpom.compat.blockcraftery.BlockcrafteryDoubleSlopeCompat.secondaryState(tile);
+                com.luna.gpom.compat.blockcraftery.OptionalDoubleSlopeLight.secondaryState(tile);
         fallback = Math.max(fallback, stateLightValue(doubleSlopeSecondary, world, pos));
         MaterialStates architectureStates = states(tile, "architecturecraft");
         if (architectureStates.present()) {

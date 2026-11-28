@@ -15,9 +15,7 @@ import java.lang.reflect.Method;
 
 public class CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
-        registerDankStoragePickupSync();
         ToroHealthCombatHealthSync.registerIfNeeded();
-        registerSfmMagicalCapabilityIntegration();
         BlockcrafteryOrphanFrameRecoveryEvents.registerIfNeeded();
         MissingMappingRepairs.register();
         BloodMagicWorldMapRecoveryEvents.register();
@@ -30,25 +28,11 @@ public class CommonProxy {
         return false;
     }
 
-    private static void registerDankStoragePickupSync() {
-        if (!GpomEarlyConfig.dankStoragePortablePickupSyncEnabled() || !Loader.isModLoaded("dankstorage")) {
-            return;
-        }
-        invokeOptional("dankstorage", "com.luna.gpom.compat.dankstorage.DankStoragePortablePickupSync", "registerIfEnabled");
-    }
-
     private static void registerAe2PatternDiagnostics() {
         if (!GpomEarlyConfig.ae2PatternDiagnosticsEnabled() || !Loader.isModLoaded("appliedenergistics2")) {
             return;
         }
         invokeOptional("appliedenergistics2", "com.luna.gpom.diagnostics.Ae2PatternDiagnostics", "register");
-    }
-
-    private static void registerSfmMagicalCapabilityIntegration() {
-        if (!GpomEarlyConfig.sfmCustomResourcesEnabled() || !Loader.isModLoaded("superfactorymanager")) {
-            return;
-        }
-        invokeOptional("superfactorymanager", "com.luna.gpom.compat.sfm.integration.SfmMagicalCapabilityIntegration", "registerIfNeeded");
     }
 
     private static void invokeOptional(String modId, String className, String methodName) {

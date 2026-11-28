@@ -28,8 +28,7 @@
     "server.MixinMinecraftServerExistingChunkPrefetch",
     "server.MixinMinecraftServerPacedAutosave",
     "server.MixinWorldServerPacedAutosave",
-    "tileentity.MixinTileEntityMissingMappingSaveGuard",
-    "architecturecraft.MixinTileShapeFramedMaterialData"
+    "tileentity.MixinTileEntityMissingMappingSaveGuard"
   ],
   "client": [
     "client.MixinMinecraftMainStartupProfiler",
