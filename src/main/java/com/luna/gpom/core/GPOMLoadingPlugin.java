@@ -2,7 +2,6 @@ package com.luna.gpom.core;
 
 import com.luna.gpom.config.GpomEarlyConfig;
 import com.luna.gpom.optimization.ForgeEventSubscriptionTransformerOptimizations;
-import com.luna.gpom.util.EarlySplashBridge;
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -23,17 +22,12 @@ public final class GPOMLoadingPlugin implements IFMLLoadingPlugin {
         }
         markBoot("GPOM core plugin static init entered");
         long startedAt = System.nanoTime();
-        EarlySplashBridge.startIfEnabled();
-        markBootDuration("EarlySplashWindow.startIfEnabled", startedAt);
-        EarlySplashBridge.setBootProgress("GPOM core plugin", 1, 4);
         startedAt = System.nanoTime();
         MixinBootstrap.init();
         markBootDuration("MixinBootstrap.init", startedAt);
-        EarlySplashBridge.setBootProgress("Mixin bootstrap", 2, 4);
         startedAt = System.nanoTime();
         Mixins.addConfiguration("gpom.mod.mixin.json");
         markBootDuration("Mixins.addConfiguration(gpom.mod.mixin.json)", startedAt);
-        EarlySplashBridge.setBootProgress("GPOM mixins registered", 3, 4);
         startedAt = System.nanoTime();
         preloadRuntimeHelpers();
         markBootDuration("GPOM preloadRuntimeHelpers", startedAt);
@@ -80,10 +74,8 @@ public final class GPOMLoadingPlugin implements IFMLLoadingPlugin {
                 "com.luna.gpom.core.AgriCraftClientFluidSimulationTransformer",
                 "com.luna.gpom.core.AgriCraftIrrigationRenderTransformer",
                 "com.luna.gpom.core.Ae2ExtendedTerminalGuiCastGuardTransformer",
-                "com.luna.gpom.core.JecVolatileNbtTransformer",
                 "com.luna.gpom.core.ScannableConfigSyncTransformer",
                 "com.luna.gpom.core.SfmLightweightSearchCacheTransformer",
-                "com.luna.gpom.core.CustomMainMenuStartupOverlayTransformer",
                 "com.luna.gpom.core.RandomThingsRenderUtilsTransformer",
                 "com.luna.gpom.core.OptionalModExceptionLoopTransformer",
                 "com.luna.gpom.core.LogSpamTransformer",

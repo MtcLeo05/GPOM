@@ -47,7 +47,10 @@ public final class ThaumcraftStartupProfilerTransformer implements IClassTransfo
 
         try {
             ClassReader reader = new ClassReader(basicClass);
-            ClassWriter writer = new ClassWriter(reader, ClassWriter.COMPUTE_MAXS);
+            // Instrumentation adds control-flow edges and labels to Thaumcraft methods.
+            // Keeping the original StackMapTable can leave frames inconsistent with the
+            // rewritten bytecode (VerifyError on modern JVMs, including Java 25).
+            ClassWriter writer = new ClassWriter(reader, ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS);
             ThaumcraftClassVisitor visitor = new ThaumcraftClassVisitor(writer, className, methods);
             reader.accept(visitor, 0);
             return visitor.changed ? writer.toByteArray() : basicClass;

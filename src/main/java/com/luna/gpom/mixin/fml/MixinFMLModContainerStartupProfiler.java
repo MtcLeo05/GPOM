@@ -291,7 +291,7 @@ public abstract class MixinFMLModContainerStartupProfiler implements ModContaine
         long startedAt = StartupProfiler.beginProbe();
         try {
             FmlConstructionSafety.configSync(gpom$constructionStage("configSync"), () -> {
-                if (!AoAConfigSyncOptimizations.tryFastSync(modId, type)) {
+                if (!"aoa3".equals(modId) || !AoAConfigSyncOptimizations.tryFastSync(modId, type)) {
                     ConfigManager.sync(modId, type);
                 }
             });

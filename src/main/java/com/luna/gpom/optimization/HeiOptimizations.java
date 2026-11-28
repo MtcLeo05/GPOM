@@ -81,7 +81,6 @@ public final class HeiOptimizations {
     private static final int HEI_ITEM_STACK_CACHE_MAGIC = 0x47504849;
     private static final int JER_VILLAGER_TRADE_CACHE_VERSION = 1;
     private static final int JER_VILLAGER_TRADE_CACHE_MAGIC = 0x47504A56;
-    private static final String GPOM_HEI_QOL_PLUGIN = "com.luna.gpom.compat.hei.GpomHeiQoLPlugin";
     private static final int FORESTRY_BOTTLER_RECIPE_CACHE_VERSION = 1;
     private static final int FORESTRY_BOTTLER_RECIPE_CACHE_MAGIC = 0x47504642;
     private static final int EXTRATREES_LUMBERMILL_RECIPE_CACHE_VERSION = 1;
@@ -98,7 +97,6 @@ public final class HeiOptimizations {
     private static final int HEI_RECIPE_MAP_CACHE_MAX_ENTRIES = intProperty("gpom.hei.recipeMapIngredientCache.maxEntries", 65536);
     private static final int SEARCH_WORKERS = computeSearchWorkerCount();
     private static final Set<String> UNSUPPORTED_RUNTIME_RECIPE_CLASSES = unsupportedRuntimeRecipeClasses();
-    private static final ThreadLocal<RecipeProgress> RECIPE_PROGRESS = new ThreadLocal<>();
     private static final ThreadLocal<Boolean> RECIPE_REGISTRY_BULK = new ThreadLocal<>();
     @SuppressWarnings("rawtypes")
     private static final ThreadLocal<Set<List>> RECIPE_REGISTRY_BULK_VISIBLE_CACHES = new ThreadLocal<>();
@@ -255,10 +253,6 @@ public final class HeiOptimizations {
                     instantiateNanos += System.nanoTime() - instantiateStarted;
                 }
             }
-            if (ensureGpomHeiQoLPlugin(plugins, loader)) {
-                GPOM.LOGGER.info("[HEI Optimizations] Added GPOM HEI QoL plugin to HEI plugin list");
-            }
-
             if (FAST_PREINIT_PLUGIN_DISCOVERY_DEEP_PROBES) {
                 GPOM.LOGGER.info(
                         "[HEI Optimizations] Fast-loaded {} JEI plugin(s) from {} annotation(s) in {} ms (scan={} ms classLoadWall={} ms classLoadSum={} ms workers={} instantiate={} ms failures={})",
@@ -2156,72 +2150,6 @@ public final class HeiOptimizations {
         }
     }
 
-    public static void beginRecipeProgress(Object categorizedRecipes, List<?> uncategorizedRecipes) {
-        if (!GpomEarlyConfig.heiRecipeProgressBarEnabled()) {
-            return;
-        }
-        try {
-            finishRecipeProgress();
-
-            int total = Math.max(0, totalRecipeCount(categorizedRecipes));
-            if (uncategorizedRecipes != null) {
-                total += uncategorizedRecipes.size();
-            }
-            int stepSize = Math.max(1, GpomEarlyConfig.heiRecipeProgressBarStepSize());
-            int maxSteps = Math.max(1, ((Math.max(1, total) + stepSize - 1) / stepSize) + 1);
-            ProgressManager.ProgressBar bar = ProgressManager.push("GPOM HEI Parsed Recipes", maxSteps);
-            RecipeProgress progress = new RecipeProgress(bar, total, stepSize, maxSteps);
-            RECIPE_PROGRESS.set(progress);
-            progress.step("starting " + total + " parsed recipes");
-            GPOM.LOGGER.info("[HEI Optimizations] Started parsed recipe progress for {} recipe object(s)", total);
-        } catch (Throwable throwable) {
-            RECIPE_PROGRESS.remove();
-            GPOM.LOGGER.warn("[HEI Optimizations] Failed to start parsed recipe progress bar", throwable);
-        }
-    }
-
-    public static void stepRecipeProgress(Object categoryUid) {
-        try {
-            RecipeProgress progress = RECIPE_PROGRESS.get();
-            if (progress == null) {
-                return;
-            }
-            progress.processed++;
-            long now = System.nanoTime();
-            if (progress.processed < progress.nextStepAt && now - progress.lastStepNanos < 500_000_000L) {
-                return;
-            }
-            String category = categoryUid == null ? "uncategorized" : String.valueOf(categoryUid);
-            if (category.length() > 80) {
-                category = category.substring(0, 80);
-            }
-            progress.step(progress.processed + "/" + progress.total + " " + category);
-            progress.nextStepAt = Math.min(progress.total, progress.nextStepAt + progress.stepSize);
-            progress.lastStepNanos = now;
-        } catch (Throwable throwable) {
-            RECIPE_PROGRESS.remove();
-            GPOM.LOGGER.warn("[HEI Optimizations] Disabled parsed recipe progress after step failure", throwable);
-        }
-    }
-
-    public static void finishRecipeProgress() {
-        RecipeProgress progress = RECIPE_PROGRESS.get();
-        if (progress == null) {
-            return;
-        }
-        try {
-            while (progress.stepsDone < progress.maxSteps) {
-                progress.step("complete " + progress.processed + "/" + progress.total);
-            }
-            ProgressManager.pop(progress.bar);
-            GPOM.LOGGER.info("[HEI Optimizations] Finished parsed recipe progress for {} recipe object(s)", progress.processed);
-        } catch (Throwable throwable) {
-            GPOM.LOGGER.warn("[HEI Optimizations] Failed to finish parsed recipe progress bar", throwable);
-        } finally {
-            RECIPE_PROGRESS.remove();
-        }
-    }
-
     public static void beginRecipeRegistryBulk() {
         RECIPE_REGISTRY_BULK.set(Boolean.TRUE);
         RECIPE_REGISTRY_BULK_VISIBLE_CACHES.set(Collections.newSetFromMap(new IdentityHashMap<List, Boolean>()));
@@ -3172,34 +3100,6 @@ public final class HeiOptimizations {
             names.add(pluginName(plugin));
         }
         return names;
-    }
-
-    private static final class RecipeProgress {
-        private final ProgressManager.ProgressBar bar;
-        private final int total;
-        private final int stepSize;
-        private final int maxSteps;
-        private int processed;
-        private int stepsDone;
-        private int nextStepAt;
-        private long lastStepNanos;
-
-        private RecipeProgress(ProgressManager.ProgressBar bar, int total, int stepSize, int maxSteps) {
-            this.bar = bar;
-            this.total = Math.max(1, total);
-            this.stepSize = Math.max(1, stepSize);
-            this.maxSteps = Math.max(1, maxSteps);
-            this.nextStepAt = this.stepSize;
-            this.lastStepNanos = System.nanoTime();
-        }
-
-        private void step(String label) {
-            if (stepsDone >= maxSteps) {
-                return;
-            }
-            bar.step(label);
-            stepsDone++;
-        }
     }
 
     private static final class PluginResult {
@@ -5026,28 +4926,6 @@ public final class HeiOptimizations {
             return new JeiPluginClassLoadResult(className, type, null, System.nanoTime() - startedAt);
         } catch (Throwable throwable) {
             return new JeiPluginClassLoadResult(className, null, throwable, System.nanoTime() - startedAt);
-        }
-    }
-
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    private static boolean ensureGpomHeiQoLPlugin(List plugins, ClassLoader loader) {
-        if (plugins == null) {
-            return false;
-        }
-        for (Object plugin : plugins) {
-            if (plugin != null && GPOM_HEI_QOL_PLUGIN.equals(plugin.getClass().getName())) {
-                return false;
-            }
-        }
-
-        try {
-            ClassLoader effectiveLoader = loader == null ? HeiOptimizations.class.getClassLoader() : loader;
-            Class<?> pluginClass = Class.forName(GPOM_HEI_QOL_PLUGIN, false, effectiveLoader);
-            plugins.add(pluginClass.newInstance());
-            return true;
-        } catch (Throwable throwable) {
-            GPOM.LOGGER.warn("[HEI Optimizations] Failed to add GPOM HEI QoL plugin", throwable);
-            return false;
         }
     }
 

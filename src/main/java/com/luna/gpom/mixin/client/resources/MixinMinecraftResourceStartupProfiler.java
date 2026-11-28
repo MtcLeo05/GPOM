@@ -1,6 +1,5 @@
 package com.luna.gpom.mixin.client.resources;
 
-import com.luna.gpom.client.EarlySplashWindow;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.luna.gpom.profiling.StartupProfiler;
 import net.minecraft.client.Minecraft;
@@ -24,7 +23,6 @@ public abstract class MixinMinecraftResourceStartupProfiler {
 
     @Inject(method = "run", at = @At("HEAD"))
     private void gpom$beginRun(CallbackInfo ci) {
-        EarlySplashWindow.setStatus("Minecraft run loop");
         StartupProfiler.markBoot("Minecraft.run entered");
         gpom$runStartedAt = StartupProfiler.beginProbe();
     }
@@ -37,7 +35,6 @@ public abstract class MixinMinecraftResourceStartupProfiler {
 
     @Inject(method = "init", at = @At("HEAD"))
     private void gpom$beginInit(CallbackInfo ci) {
-        EarlySplashWindow.setStatus("Minecraft init");
         StartupProfiler.markBoot("Minecraft.init entered");
         gpom$initStartedAt = StartupProfiler.beginProbe();
     }
@@ -50,7 +47,6 @@ public abstract class MixinMinecraftResourceStartupProfiler {
 
     @Inject(method = "createDisplay", at = @At("HEAD"))
     private void gpom$beginCreateDisplay(CallbackInfo ci) {
-        EarlySplashWindow.close("Minecraft display starting");
         StartupProfiler.markBoot("Minecraft.createDisplay entered");
         gpom$createDisplayStartedAt = StartupProfiler.beginProbe();
     }
@@ -63,7 +59,6 @@ public abstract class MixinMinecraftResourceStartupProfiler {
 
     @Inject(method = "drawSplashScreen", at = @At("HEAD"))
     private void gpom$beginDrawSplashScreen(TextureManager textureManager, CallbackInfo ci) {
-        EarlySplashWindow.close("Minecraft Forge splash starting");
         StartupProfiler.markBoot("Minecraft.drawSplashScreen entered");
         gpom$drawSplashScreenStartedAt = StartupProfiler.beginProbe();
     }

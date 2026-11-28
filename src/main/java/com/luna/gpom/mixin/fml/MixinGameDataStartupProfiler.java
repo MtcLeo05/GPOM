@@ -48,7 +48,6 @@ public abstract class MixinGameDataStartupProfiler {
 
     @Inject(method = "fireRegistryEvents(Ljava/util/function/Predicate;)V", at = @At("HEAD"))
     private static void gpom$beginFireRegistryEventsFiltered(Predicate<?> predicate, CallbackInfo ci) {
-        StartupProfiler.postPreInitProgressStage("Forge registry events");
         gpom$beginGameDataProbe();
     }
 
@@ -82,7 +81,6 @@ public abstract class MixinGameDataStartupProfiler {
             )
     )
     private static boolean gpom$timeRegistryEventPost(EventBus eventBus, Event event) {
-        StartupProfiler.postPreInitProgressStage("Registry " + gpom$registryStageName(event));
         long startedAt = gpom$beginPostPreProbe();
         try {
             return RegistryEventParallelDispatcher.postOrFallback(eventBus, event);
@@ -99,7 +97,6 @@ public abstract class MixinGameDataStartupProfiler {
             )
     )
     private static void gpom$timeApplyObjectHolders(ObjectHolderRegistry registry) {
-        StartupProfiler.postPreInitProgressStage("Applying object holders");
         long startedAt = gpom$beginPostPreProbe();
         try {
             registry.applyObjectHolders();
@@ -110,7 +107,6 @@ public abstract class MixinGameDataStartupProfiler {
 
     @Inject(method = "freezeData()V", at = @At("HEAD"))
     private static void gpom$beginFreezeData(CallbackInfo ci) {
-        StartupProfiler.postPreInitProgressStage("Freezing registries");
         gpom$beginGameDataProbe();
     }
 
@@ -121,7 +117,6 @@ public abstract class MixinGameDataStartupProfiler {
 
     @Inject(method = "vanillaSnapshot()V", at = @At("HEAD"))
     private static void gpom$beginVanillaSnapshot(CallbackInfo ci) {
-        StartupProfiler.postPreInitProgressStage("Capturing vanilla snapshot");
         gpom$beginGameDataProbe();
     }
 

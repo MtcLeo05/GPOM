@@ -32,10 +32,6 @@ public abstract class MixinEventBusStartupProfiler {
 
     @Inject(method = "register(Ljava/lang/Object;)V", at = @At("HEAD"), cancellable = true)
     private void gpom$tryLazyStaticRegistration(Object target, CallbackInfo ci) {
-        if (EventBusRegistrationOptimizations.tryReplaceFragileInstanceRegistration((EventBus) (Object) this, target)) {
-            ci.cancel();
-            return;
-        }
         if (EventBusRegistrationOptimizations.tryRegisterLazyStaticSubscribers((EventBus) (Object) this, target)) {
             ci.cancel();
         }
@@ -59,7 +55,6 @@ public abstract class MixinEventBusStartupProfiler {
     private void gpom$beginPost(Event event, CallbackInfoReturnable<Boolean> cir) {
         EventBusRegistrationOptimizations.sanitizePostedEventListeners((EventBus) (Object) this, event);
         gpom$runtimePostStarts.get().push(RuntimeSinkProfiler.shouldProfileForgeEvent(event) ? RuntimeSinkProfiler.begin() : 0L);
-        StartupProfiler.postPreInitProgressStage(gpom$postPreInitProgressStage(event));
         if (!StartupProfiler.isPostPreInitTransitionActive()) {
             gpom$postStarts.get().push(0L);
             gpom$postNames.get().push("");
@@ -110,34 +105,6 @@ public abstract class MixinEventBusStartupProfiler {
             }
         }
         return name;
-    }
-
-    @Unique
-    private static String gpom$postPreInitProgressStage(Event event) {
-        if (event == null) {
-            return null;
-        }
-        String name = event.getClass().getName();
-        if ("net.minecraftforge.client.event.TextureStitchEvent$Pre".equals(name)) {
-            return "Texture stitching";
-        }
-        if ("net.minecraftforge.client.event.ModelRegistryEvent".equals(name)) {
-            return "Model registration";
-        }
-        if ("net.minecraftforge.client.event.ModelBakeEvent".equals(name)
-                || "org.embeddedt.vintagefix.event.DynamicModelBakeEvent".equals(name)) {
-            return "Model baking";
-        }
-        if ("team.chisel.ctm.api.event.TextureCollectedEvent".equals(name)) {
-            return "CTM texture collection";
-        }
-        if (event instanceof RegistryEvent.Register) {
-            Object registryName = ((RegistryEvent.Register<?>) event).getName();
-            if (registryName != null) {
-                return "Registry " + registryName;
-            }
-        }
-        return null;
     }
 
     @Unique

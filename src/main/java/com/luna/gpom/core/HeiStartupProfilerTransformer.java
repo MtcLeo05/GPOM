@@ -32,15 +32,13 @@ public final class HeiStartupProfilerTransformer implements IClassTransformer {
     private static final boolean SKIP_SEARCH_PROGRESS = Boolean.parseBoolean(System.getProperty("gpom.hei.skipSearchProgress", "true"));
     private static final boolean SKIP_PLUGIN_PROGRESS = Boolean.parseBoolean(System.getProperty("gpom.hei.skipPluginProgress", "true"));
     private static final boolean DEFER_SEARCH_BLOCK = Boolean.parseBoolean(System.getProperty("gpom.hei.deferSearchBlock", "false"));
-    private static final boolean DISABLE_TOOLTIP_SEARCH_INDEX = Boolean.parseBoolean(System.getProperty("gpom.hei.disableTooltipSearchIndex", "true"));
+    private static final boolean DISABLE_TOOLTIP_SEARCH_INDEX = Boolean.parseBoolean(System.getProperty("gpom.hei.disableTooltipSearchIndex", "false"));
     private static final boolean FAST_JER_ENCHANTMENTS = Boolean.parseBoolean(System.getProperty("gpom.hei.fastJerEnchantments", "true"));
     private static final boolean FAST_JER_VILLAGERS = Boolean.parseBoolean(System.getProperty("gpom.hei.fastJerVillagers", "true"));
     private static final boolean FAST_JER_LOOT_REFLECTION = Boolean.parseBoolean(System.getProperty("gpom.hei.fastJerLootReflection", "true"));
     private static final boolean FAST_HEI_FALLBACK_SUBTYPES = Boolean.parseBoolean(System.getProperty("gpom.hei.fastFallbackSubtypes", "true"));
     private static final boolean FAST_HEI_CREATIVE_TABS_ONLY_ITEM_ENUMERATION = Boolean.parseBoolean(System.getProperty("gpom.hei.creativeTabsOnlyItemEnumeration", "true"));
     private static final boolean FAST_HEI_FLUID_HANDLER_ITEMS = Boolean.parseBoolean(System.getProperty("gpom.hei.fastFluidHandlerItemEnumeration", "true"));
-    private static final boolean THAUMCRAFT_RESEARCH_CLICK = Boolean.parseBoolean(System.getProperty("gpom.hei.thaumcraftResearchClick", "true"));
-    private static final boolean CRAFTABLE_RECIPES_FIRST = Boolean.parseBoolean(System.getProperty("gpom.hei.craftableRecipesFirst.enabled", "true"));
     private static final boolean FAST_EXTRATREES_LUMBERMILL = Boolean.parseBoolean(System.getProperty("gpom.hei.fastExtraTreesLumbermill", "true"));
     private static final boolean FAST_ENDERIO_TANK = Boolean.parseBoolean(System.getProperty("gpom.hei.fastEnderIOTank", "true"));
     private static final boolean FAST_TE_TRANSPOSER_CONTAINERS = Boolean.parseBoolean(System.getProperty("gpom.hei.fastThermalTransposerContainers", "true"));
@@ -95,7 +93,7 @@ public final class HeiStartupProfilerTransformer implements IClassTransformer {
         }
         if (supportedHeiClass && "mezz.jei.recipes.RecipeRegistry".equals(className) && RECIPE_REGISTRY_FAST_PATHS) {
             if (RECIPE_REGISTRY_BULK_PROGRESS) {
-                basicClass = patchRecipeRegistryGpomProgress(basicClass);
+                basicClass = patchRecipeRegistryBulkState(basicClass);
             }
             if (RECIPE_REGISTRY_DEFER_VISIBLE_CACHE) {
                 basicClass = patchRecipeRegistryBulkVisibleCache(basicClass);
@@ -124,12 +122,6 @@ public final class HeiStartupProfilerTransformer implements IClassTransformer {
         }
         if (supportedHeiClass && "mezz.jei.gui.GuiEventHandler".equals(className)) {
             basicClass = patchGuiEventHandlerLayering(basicClass);
-        }
-        if (supportedHeiClass && "mezz.jei.gui.recipes.RecipesGui".equals(className) && THAUMCRAFT_RESEARCH_CLICK) {
-            basicClass = patchRecipesGuiThaumcraftResearchClick(basicClass);
-        }
-        if (supportedHeiClass && "mezz.jei.gui.recipes.RecipeGuiLogic".equals(className) && CRAFTABLE_RECIPES_FIRST) {
-            basicClass = patchRecipeGuiLogicCraftableRecipesFirst(basicClass);
         }
         if (supportedHeiClass && "mezz.jei.search.PrefixedSearchable".equals(className) && SKIP_SEARCH_PROGRESS) {
             basicClass = patchPrefixedSearchableSkipProgress(basicClass);
@@ -401,7 +393,7 @@ public final class HeiStartupProfilerTransformer implements IClassTransformer {
         return basicClass;
     }
 
-    private static byte[] patchRecipeRegistryGpomProgress(byte[] basicClass) {
+    private static byte[] patchRecipeRegistryBulkState(byte[] basicClass) {
         try {
             ClassNode node = readNode(basicClass);
             boolean changed = false;
@@ -421,15 +413,6 @@ public final class HeiStartupProfilerTransformer implements IClassTransformer {
                                 "()V",
                                 false
                         ));
-                        begin.add(new VarInsnNode(Opcodes.ALOAD, 2));
-                        begin.add(new VarInsnNode(Opcodes.ALOAD, 1));
-                        begin.add(new MethodInsnNode(
-                                Opcodes.INVOKESTATIC,
-                                "com/luna/gpom/optimization/HeiOptimizations",
-                                "beginRecipeProgress",
-                                "(Ljava/lang/Object;Ljava/util/List;)V",
-                                false
-                        ));
                         method.instructions.insert(insn, begin);
                         changed = true;
                         break;
@@ -437,32 +420,8 @@ public final class HeiStartupProfilerTransformer implements IClassTransformer {
                 }
 
                 for (AbstractInsnNode insn = method.instructions.getFirst(); insn != null; insn = insn.getNext()) {
-                    if (insn.getOpcode() == Opcodes.INVOKESPECIAL) {
-                        MethodInsnNode methodInsn = (MethodInsnNode) insn;
-                        if ("mezz/jei/recipes/RecipeRegistry".equals(methodInsn.owner)
-                                && "addRecipe".equals(methodInsn.name)
-                                && "(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)V".equals(methodInsn.desc)) {
-                            InsnList step = new InsnList();
-                            step.add(new InsnNode(Opcodes.DUP));
-                            step.add(new MethodInsnNode(
-                                    Opcodes.INVOKESTATIC,
-                                    "com/luna/gpom/optimization/HeiOptimizations",
-                                    "stepRecipeProgress",
-                                    "(Ljava/lang/Object;)V",
-                                    false
-                            ));
-                            method.instructions.insertBefore(insn, step);
-                            changed = true;
-                        }
-                    } else if (insn.getOpcode() == Opcodes.RETURN) {
+                    if (insn.getOpcode() == Opcodes.RETURN) {
                         InsnList finish = new InsnList();
-                        finish.add(new MethodInsnNode(
-                                Opcodes.INVOKESTATIC,
-                                "com/luna/gpom/optimization/HeiOptimizations",
-                                "finishRecipeProgress",
-                                "()V",
-                                false
-                        ));
                         finish.add(new MethodInsnNode(
                                 Opcodes.INVOKESTATIC,
                                 "com/luna/gpom/optimization/HeiOptimizations",
@@ -1274,83 +1233,6 @@ public final class HeiStartupProfilerTransformer implements IClassTransformer {
                     method.instructions.insertBefore(insn, cacheStore);
                 }
                 return writeNode(node);
-            }
-        } catch (Throwable ignored) {
-        }
-        return basicClass;
-    }
-
-    private static byte[] patchRecipesGuiThaumcraftResearchClick(byte[] basicClass) {
-        try {
-            ClassNode node = readNode(basicClass);
-            for (MethodNode method : node.methods) {
-                if (!"func_73864_a".equals(method.name) || !"(III)V".equals(method.desc)) {
-                    continue;
-                }
-
-                LabelNode original = new LabelNode();
-                InsnList instructions = new InsnList();
-                instructions.add(new VarInsnNode(Opcodes.ALOAD, 0));
-                instructions.add(new VarInsnNode(Opcodes.ILOAD, 1));
-                instructions.add(new VarInsnNode(Opcodes.ILOAD, 2));
-                instructions.add(new VarInsnNode(Opcodes.ILOAD, 3));
-                instructions.add(new MethodInsnNode(
-                        Opcodes.INVOKESTATIC,
-                        "com/luna/gpom/compat/hei/ThaumcraftHeiResearchClickBridge",
-                        "handleClick",
-                        "(Ljava/lang/Object;III)Z",
-                        false
-                ));
-                instructions.add(new JumpInsnNode(Opcodes.IFEQ, original));
-                instructions.add(new InsnNode(Opcodes.RETURN));
-                instructions.add(original);
-                instructions.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
-                method.instructions.insert(instructions);
-                return writeNode(node);
-            }
-        } catch (Throwable ignored) {
-        }
-        return basicClass;
-    }
-
-    private static byte[] patchRecipeGuiLogicCraftableRecipesFirst(byte[] basicClass) {
-        try {
-            ClassNode node = readNode(basicClass);
-            for (MethodNode method : node.methods) {
-                if (!"updateRecipes".equals(method.name) || !"()V".equals(method.desc)) {
-                    continue;
-                }
-
-                for (AbstractInsnNode insn = method.instructions.getLast(); insn != null; insn = insn.getPrevious()) {
-                    if (insn.getOpcode() != Opcodes.RETURN) {
-                        continue;
-                    }
-
-                    InsnList instructions = new InsnList();
-                    instructions.add(new VarInsnNode(Opcodes.ALOAD, 0));
-                    instructions.add(new VarInsnNode(Opcodes.ALOAD, 0));
-                    instructions.add(new FieldInsnNode(
-                            Opcodes.GETFIELD,
-                            "mezz/jei/gui/recipes/RecipeGuiLogic",
-                            "recipes",
-                            "Ljava/util/List;"
-                    ));
-                    instructions.add(new MethodInsnNode(
-                            Opcodes.INVOKESTATIC,
-                            "com/luna/gpom/compat/hei/HeiCraftableRecipeSorter",
-                            "sortRecipes",
-                            "(Ljava/util/List;)Ljava/util/List;",
-                            false
-                    ));
-                    instructions.add(new FieldInsnNode(
-                            Opcodes.PUTFIELD,
-                            "mezz/jei/gui/recipes/RecipeGuiLogic",
-                            "recipes",
-                            "Ljava/util/List;"
-                    ));
-                    method.instructions.insertBefore(insn, instructions);
-                    return writeNode(node);
-                }
             }
         } catch (Throwable ignored) {
         }

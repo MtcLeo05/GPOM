@@ -19,10 +19,6 @@ import java.util.jar.JarFile;
 public final class GpomMixinConfigPlugin implements IMixinConfigPlugin {
     private static final Set<String> LOGGED = ConcurrentHashMap.newKeySet();
     private static final ConcurrentMap<String, Boolean> RESOURCE_PRESENCE = new ConcurrentHashMap<>();
-    private static final String[] BAUBLES_TARGETS = {
-            "baubles/api/BaublesApi.class",
-            "baubles/common/container/SlotBauble.class"
-    };
     private static final String[] BETTER_PORTALS_CLIENT_WORLD_TARGETS = {
             "de/johni0702/minecraft/view/impl/client/ClientWorldsManagerImpl.class"
     };
@@ -57,15 +53,6 @@ public final class GpomMixinConfigPlugin implements IMixinConfigPlugin {
             "com/buuz135/industrial/tile/mob/MobRelocatorTile.class",
             "net/ndrei/teslacorelib/tileentities/SyncTileEntity.class",
             "net/ndrei/teslacorelib/tileentities/ElectricMachine.class"
-    };
-    private static final String[] RANDOM_THINGS_RUNE_TARGETS = {
-            "lumien/randomthings/block/BlockRuneBase.class",
-            "lumien/randomthings/item/ItemRuneDust.class",
-            "lumien/randomthings/item/ItemRunePattern.class",
-            "lumien/randomthings/tileentity/TileEntityRuneBase.class"
-    };
-    private static final String[] RANDOM_THINGS_RUNE_CLIENT_TARGETS = {
-            "lumien/randomthings/client/models/blocks/ModelRune.class"
     };
     private static final String[] ARCHITECTURECRAFT_FRAMED_MATERIAL_TARGETS = {
             "com/elytradev/architecture/common/tile/TileShape.class"
@@ -105,19 +92,6 @@ public final class GpomMixinConfigPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.equals("com.luna.gpom.mixin.performance.MixinGameRulesValueUnchangedFastPath")) {
             return GpomEarlyConfig.gameRulesUnchangedValueFastPathEnabled();
-        }
-        if (mixinClassName.contains(".baubles.")) {
-            if (isClientOnlyMixin(mixinClassName) && GpomSide.isDedicatedServerLaunch()) {
-                logSideSkip(mixinClassName, "client-only Baubles mixin on dedicated server");
-                return false;
-            }
-            boolean enabled = GpomEarlyConfig.baublesSideSlotsEnabled();
-            boolean present = enabled && allResourcesPresent(BAUBLES_TARGETS);
-            if (LOGGED.add(mixinClassName) && GpomEarlyConfig.baublesInfoLogsEnabled()) {
-                GPOM.LOGGER.info("[GPOM Baubles] mixin={} enabled={} baublesPresent={}",
-                        mixinClassName, enabled, present);
-            }
-            return present;
         }
         if (mixinClassName.equals("com.luna.gpom.mixin.betterportals.MixinClientWorldsManagerImplDimensionHandoffCleanup")) {
             if (GpomSide.isDedicatedServerLaunch()) {
@@ -223,20 +197,6 @@ public final class GpomMixinConfigPlugin implements IMixinConfigPlugin {
             }
             return present;
         }
-        if (mixinClassName.startsWith("com.luna.gpom.mixin.randomthings.")) {
-            if (isClientOnlyMixin(mixinClassName) && GpomSide.isDedicatedServerLaunch()) {
-                logSideSkip(mixinClassName, "client-only RandomThings rune mixin on dedicated server");
-                return false;
-            }
-            boolean enabled = GpomEarlyConfig.randomThingsImprovedRunicDustEnabled();
-            boolean present = allResourcesPresent(RANDOM_THINGS_RUNE_TARGETS)
-                    && (!isClientOnlyMixin(mixinClassName) || allResourcesPresent(RANDOM_THINGS_RUNE_CLIENT_TARGETS));
-            if (LOGGED.add(mixinClassName)) {
-                GPOM.LOGGER.info("[GPOM RandomThings Runes] mixin={} enabled={} targetsPresent={}",
-                        mixinClassName, enabled, present);
-            }
-            return enabled && present;
-        }
         if (mixinClassName.equals("com.luna.gpom.mixin.architecturecraft.MixinTileShapeFramedMaterialData")) {
             boolean enabled = GpomEarlyConfig.framedMaterialStateStorageEnabled();
             boolean present = enabled && allResourcesPresent(ARCHITECTURECRAFT_FRAMED_MATERIAL_TARGETS);
@@ -263,10 +223,7 @@ public final class GpomMixinConfigPlugin implements IMixinConfigPlugin {
     }
 
     private static boolean isClientOnlyMixin(String mixinClassName) {
-        return mixinClassName.startsWith("com.luna.gpom.mixin.client.")
-                || mixinClassName.equals("com.luna.gpom.mixin.baubles.MixinGuiInventoryBaublesSideSlots")
-                || mixinClassName.equals("com.luna.gpom.mixin.baubles.MixinGuiContainerBaublesQuickEquip")
-                || mixinClassName.startsWith("com.luna.gpom.mixin.randomthings.client.");
+        return mixinClassName.startsWith("com.luna.gpom.mixin.client.");
     }
 
     private static void logSideSkip(String mixinClassName, String reason) {

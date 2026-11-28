@@ -13,7 +13,6 @@ public final class HeiOverlayLayeringCompat {
     private static volatile Method updateGuiExclusionAreasMethod;
     private static volatile Method ingredientOverlayUpdateScreenMethod;
     private static volatile Method leftAreaUpdateScreenMethod;
-    private static volatile Method baublesLateTooltipMethod;
     private static volatile Method containerRenderHoveredTooltipMethod;
 
     private HeiOverlayLayeringCompat() {
@@ -77,31 +76,7 @@ public final class HeiOverlayLayeringCompat {
         }
 
         GuiContainer container = (GuiContainer) screen;
-        if (drawBaublesLateTooltip(container, mouseX, mouseY)) {
-            return;
-        }
         drawContainerHoveredTooltip(container, mouseX, mouseY);
-    }
-
-    private static boolean drawBaublesLateTooltip(GuiContainer screen, int mouseX, int mouseY) {
-        try {
-            Method method = baublesLateTooltipMethod;
-            if (method == null) {
-                Class<?> owner = Class.forName(
-                        "com.luna.gpom.compat.baubles.BaublesSideSlotsClient",
-                        false,
-                        HeiOverlayLayeringCompat.class.getClassLoader()
-                );
-                method = findMethod(owner, new Class<?>[] {GuiContainer.class, int.class, int.class}, "drawLateSideSlotTooltip");
-                baublesLateTooltipMethod = method;
-            }
-            if (method != null) {
-                Object value = method.invoke(null, screen, mouseX, mouseY);
-                return value instanceof Boolean && (Boolean) value;
-            }
-        } catch (Throwable ignored) {
-        }
-        return false;
     }
 
     private static void drawContainerHoveredTooltip(GuiContainer screen, int mouseX, int mouseY) {

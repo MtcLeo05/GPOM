@@ -1,6 +1,5 @@
 package com.luna.gpom.mixin.client;
 
-import com.luna.gpom.client.WorldLoadingProgress;
 import com.luna.gpom.profiling.RuntimeSinkProfiler;
 import net.minecraft.client.gui.GuiDownloadTerrain;
 import org.spongepowered.asm.mixin.Mixin;
@@ -9,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = GuiDownloadTerrain.class, remap = false)
-public abstract class MixinGuiDownloadTerrainWorldLoading {
+public abstract class MixinGuiDownloadTerrainProfiler {
     private long gpom$drawScreenStartedAt;
 
     @Inject(
@@ -35,10 +34,5 @@ public abstract class MixinGuiDownloadTerrainWorldLoading {
     private void gpom$drawWorldLoadingTerrain(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
         RuntimeSinkProfiler.end("worldLoad", "GuiDownloadTerrain.drawScreen", gpom$drawScreenStartedAt);
         gpom$drawScreenStartedAt = 0L;
-        if (!WorldLoadingProgress.enabled()) {
-            return;
-        }
-        WorldLoadingProgress.beginTerrainIfNeeded();
-        WorldLoadingProgress.safeRenderCurrentMinecraft(-1, false);
     }
 }

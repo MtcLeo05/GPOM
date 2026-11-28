@@ -4,7 +4,6 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Multimap;
 import com.google.common.eventbus.EventBus;
 import com.luna.gpom.GPOM;
-import com.luna.gpom.util.EarlySplashBridge;
 import com.luna.gpom.config.GpomEarlyConfig;
 import com.luna.gpom.core.ChickenAsmConcurrencyTransformer;
 import com.luna.gpom.profiling.StartupProfiler;
@@ -175,7 +174,6 @@ public final class FmlParallelLoadingScheduler {
         long startedAt = System.nanoTime();
         int parallelHandlers = 0;
         ProgressState progressState = new ProgressState(event.getEventType(), phaseDisplayName(event), activeModList.size(), parallelEligibleHandlers, startedAt);
-        EarlySplashBridge.setPhaseProgress("FML " + phaseDisplayName(event), 0, activeModList.size());
         if (schedulerLogsEnabled()) {
             GPOM.LOGGER.info(
                     "[FmlParallelLoading] {} starting with {} worker(s), parallelEligible={}, activeHandlers={}, serialHandlersAreBarriers={}, allowlist={}, denylist={}",
@@ -245,11 +243,6 @@ public final class FmlParallelLoadingScheduler {
                 String serialWaitMessage = waitingFor(mod);
                 setVisibleProgressMessage(progress, serialWaitMessage);
                 stepVisibleProgress(progress, mod, progressState);
-                EarlySplashBridge.setPhaseProgress(
-                        "FML " + progressState.displayPhaseName + " " + serialWaitMessage,
-                        progressState.completedHandlers,
-                        progressState.totalHandlers
-                );
                 long serialStartedAt = System.nanoTime();
                 DispatchResult result;
                 try (PreInitClassPrewarmer.SerialPause ignored = PreInitClassPrewarmer.pauseDuringSerialHandler()) {
@@ -357,7 +350,6 @@ public final class FmlParallelLoadingScheduler {
         int parallelHandlers = 0;
         ProgressState progressState = new ProgressState(event.getEventType(), phaseDisplayName(event), activeModList.size(), parallelEligibleHandlers, startedAt);
         DagDiagnostics diagnostics = new DagDiagnostics(event);
-        EarlySplashBridge.setPhaseProgress("FML " + phaseDisplayName(event), 0, activeModList.size());
         if (schedulerLogsEnabled()) {
             GPOM.LOGGER.info(
                     "[FmlParallelLoading] {} DAG starting with {} worker(s), maxInFlight={}, parallelEligible={}, activeHandlers={}, serialHandlersAreBarriers={}, serialHandlersDrainWorkers={}, allowlist={}, denylist={}",
@@ -623,7 +615,6 @@ public final class FmlParallelLoadingScheduler {
             return;
         }
         ++state.completedHandlers;
-        EarlySplashBridge.setPhaseProgress("FML " + state.displayPhaseName, state.completedHandlers, state.totalHandlers);
     }
 
     private static void stepThreadedProgress(ModContainer mod, ProgressState state) {
@@ -707,11 +698,6 @@ public final class FmlParallelLoadingScheduler {
                         submitted
                 );
             }
-            EarlySplashBridge.setPhaseProgress(
-                    "FML LoadComplete running HEI; queued " + submitted + " later handler(s)",
-                    progressState.completedHandlers,
-                    progressState.totalHandlers
-            );
         }
         return submitted;
     }
@@ -982,11 +968,6 @@ public final class FmlParallelLoadingScheduler {
         String serialWaitMessage = waitingFor(node.mod);
         setVisibleProgressMessage(progress, serialWaitMessage);
         stepVisibleProgress(progress, node.mod, progressState);
-        EarlySplashBridge.setPhaseProgress(
-                "FML " + progressState.displayPhaseName + " " + serialWaitMessage,
-                progressState.completedHandlers,
-                progressState.totalHandlers
-        );
         long serialStartedAt = System.nanoTime();
         DispatchResult result;
         try (PreInitClassPrewarmer.SerialPause ignored = PreInitClassPrewarmer.pauseDuringSerialHandler()) {

@@ -27,7 +27,6 @@ public final class ClientOnlyModeEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void clientDisconnected(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
-        WorldLoadingProgress.finish("client disconnect event");
         GpomRemoteEnvironment.onClientDisconnected();
     }
 }

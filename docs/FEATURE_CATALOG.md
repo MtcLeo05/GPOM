@@ -6,7 +6,7 @@ Current live context, 2026-06-23:
 
 - Target pack: MeatballCraft, Dimensional Ascension on Minecraft 1.12.2 Cleanroom/Forge.
 - GPOM jar in the tested Prism instance was rebuilt and installed with every non-probe feature switch enabled and probes/profilers/verbose logs/deep diagnostics left disabled, with SHA-256 `c2556d08f0faeb1322feba2a79ad6dfa367195ce24fee72921af91fd9d016149`.
-- Probe, deep HEI profiler, runtime sink profiler, and coarse startup-summary output are disabled in the live config for speed. The main-menu startup timer remains enabled.
+- Probe, deep HEI profiler, runtime sink profiler, and coarse startup-summary output are disabled in the live config for speed. The main-menu startup timer moved to Improved Legacy.
 - `docs/gpom-early.properties`, the live MeatballCraft instance config, and `GpomEarlyConfig` source defaults are aligned to the current all-non-probe speed profile.
 - Dedicated-server and optional-integration hardening now requires optional mod hooks to detect their target mod/classes before registration, mixin application, or bytecode transformation. Missing optional mods should skip GPOM integration instead of failing modpack load.
 - The baseline from the earlier Celeritas-switch status was `263.251 s` average (`242.169 s`, `290.494 s`, `257.090 s`), so the current average saving is about `77.501 s` or `29.4%`.
@@ -224,7 +224,7 @@ gpom.hei.parallelPluginRegistration.enabled=false
 gpom.hei.parallelPluginRegistration.workers=6
 gpom.hei.parallelPluginRegistration.overlapSerial=true
 gpom.hei.parallelPluginRegistration.allowlist=*
-gpom.hei.parallelPluginRegistration.denylist=mezz.jei.plugins.jei.JEIInternalPlugin,mezz.jei.plugins.modsupport.ModSupportPlugin,com.luna.gpom.compat.hei.GpomHeiQoLPlugin,lumien.randomthings.handler.compability.jei.RandomThingsPlugin,com.blakebr0.mysticalagradditions.compat.jei.CompatJEI
+gpom.hei.parallelPluginRegistration.denylist=mezz.jei.plugins.jei.JEIInternalPlugin,mezz.jei.plugins.modsupport.ModSupportPlugin,lumien.randomthings.handler.compability.jei.RandomThingsPlugin,com.blakebr0.mysticalagradditions.compat.jei.CompatJEI
 ```
 
 Performance capabilities:
@@ -262,33 +262,7 @@ gpom.hei.fastThermalTransposerContainers.enabled=true
 gpom.hei.thermalTransposerContainerCache.enabled=true
 ```
 
-QoL features:
-
-```properties
-gpom.hei.extendedCraftingLowerTierTransfer.enabled=true
-gpom.hei.draconicFusionTransfer.enabled=true
-gpom.hei.craftableRecipesFirst.enabled=true
-gpom.hei.wootMobDropsCategory.enabled=true
-gpom.hei.wootLootTableExtraction.enabled=false
-gpom.hei.wootLootTableExtraction.workers=0
-gpom.hei.wootUnsupportedFunctionLearning.enabled=false
-gpom.hei.wootUnsupportedFunctionLearning.parallelBoxes=1
-```
-
-QoL details:
-
-- ExtendedCrafting lower-tier transfer adds HEI transfer buttons for lower-tier ExtendedCrafting table recipes in higher-tier table GUIs and maps the lower recipe into the centered sub-grid.
-- Draconic Fusion transfer stages catalyst and injector ingredients through a server-validated packet.
-- Craftable-recipes-first sorts visible recipe output so recipes whose required item inputs are present in the player's inventory appear first. It intentionally ignores non-item requirements.
-- Woot mob drops adds a Woot-gated HEI category. It enumerates every registered `EntityLiving` accepted by Woot's own policy repository, so Woot's entity/mod blacklists and whitelist remain authoritative instead of limiting pages to the mobs already present in `loot.json`. At HEI startup, a private repository is populated through Woot's `FactoryLootLoader`; the generated recipe snapshot is cached and invalidated when `loot.json`, Woot config/custom-drop inputs, the entity registry, or Blood Magic presence changes. Woot itself persists learned samples in `woot/loot.json` across launches.
-- GPOM does not eagerly kill or sample unknown mobs. Exact Woot learning requires the configured 500 fake kills at each of four Looting levels; for the current 1,118 eligible mobs that would be about 2.24 million entity kills. The optional loot-table extractor instead constructs only enough entity state to resolve `getLootTable`, loads final Forge tables on the HEI registration thread, and traverses frozen tables on bounded workers. Woot learned/custom data remains authoritative and table-derived potential outputs only fill missing items.
-- The extractor persists entity-to-table mappings, derived table records and unresolved function class names in `config/gpom-cache/woot-loot-tables.properties`. Entity class/source changes invalidate only that entity mapping; loot resources, referenced-table resources, exact table-referencing CraftTweaker scripts, LootTweaker/LootTableTweaker, and JER code signatures invalidate only dependent tables. New entities do not invalidate existing tables. Arbitrary `LivingDropsEvent` and hardcoded `onDeath`/`dropFewItems` behavior remains outside static extraction.
-- Optional unsupported-function learning queues only mobs whose resolved tables contain function classes GPOM cannot interpret. While a server world runs it time-slices Woot's real Tartarus spawn/fake-player-kill/collect/learn pipeline on the server thread, using bounded parallel spawn boxes. Every Woot Looting profile is sampled and `woot/loot.json` is updated after each completed task; HEI sees those authoritative learned results on the next recipe-index rebuild.
-- Each compact Woot recipe shows its programmed Ender Shard, a clipped JER-style live mob render, required farm tier and matching Factory Tier I-IV Cap, currently known drops, and Woot's per-Looting-level drop/stack-size chances. The cap is indexed as both an input and output, so Uses and Recipes lookup on a cap filters the category to mobs requiring that tier. It also shows Woot's deterministic Tier II, III and IV shard bonuses with the exact minimum farm tiers (I, II and III) and configured/inclusive-roll chances. The 84-pixel layout has two rows of 16 visible drop slots; small in-recipe arrow buttons switch larger drop lists without registering duplicate HEI recipes. All drops remain indexed, and opening HEI for a specific output selects the internal page containing it. Electroblob's Spell Books and Ruined Spell Books sort after ordinary drops so large spell pools do not displace useful loot from the first internal pages. An unspecified Thaumcraft `crystal_essence`, as used by the Wisp custom drop, is displayed as one cycling output slot containing the six correctly tagged primal vis crystals rather than as a broken empty crystal or six simultaneous drops.
-- When Blood Magic is present and Woot enables the integrations, each mob recipe indexes cycling tier I-III Sanguine Urn, Mechanical Altar and Cloned Soul upgrade inputs. Tooltips show their actual mob-aware Woot config values, RF/t, and scaled outputs: Life Essence fluid per simulated mob/cycle, LP delivered to a Blood Altar, and Demon Will/crystal growth buffered into a Demon Crystal. Life Essence is also a real HEI fluid output; altar LP and crystal growth remain described effects because they are not inventory drops.
-- Woot's Ender Shard, Factory Controller, and Factory Heart are catalysts; controller/factory and the Blood Magic upgrade blocks are also indexed inputs so the uses key can resolve the category.
-- Thaumcraft research-click bridge allows required-research hints to open the relevant HEI/category path where possible.
-- Salis Mundus recipe support is provided through the GPOM HEI QoL plugin when the recipe is available and research gating allows display.
+Improved Legacy owns recipe transfer, craftable-first ordering, Salis Mundus, research navigation and Woot mob-drop browsing. Woot table extraction and the optional unsupported-loot learner are configured in Improved Legacy. GPOM retains HEI startup optimizations and broken-recipe guards. [Feature inventory](IMPROVED_LEGACY_MIGRATION.md)
 
 Known current sinks after latest probes were disabled:
 
@@ -417,35 +391,11 @@ Operational notes:
 
 Risk level: low to medium. Bad cache signatures should fall back, not crash.
 
-## Loading Screen and Main Menu Features
+## Loading screens and main menu
 
-Feature area: user-visible startup/world-load UI.
+Improved Legacy owns the early splash, Forge and HEI progress displays, world-entry overlay, title timer and screenshot background. GPOM measures the underlying loading and rendering calls for its startup and runtime profilers. [Configuration and feature inventory](IMPROVED_LEGACY_MIGRATION.md)
 
-Key config:
-
-```properties
-gpom.earlySplash.enabled=false
-gpom.earlySplash.packName=Minecraft
-gpom.worldLoadingScreen.enabled=true
-gpom.mainMenuStartupTime.enabled=true
-```
-
-Capabilities:
-
-- Early splash is an optional pre-Minecraft display for very early launch time before Minecraft creates its display.
-- World loading overlay is passive over vanilla world-loading screens. GPOM does not replace or cancel vanilla loading screens; it hooks state and draws over vanilla when vanilla is already rendering.
-- The world-loading overlay resets viewport, projection, scissor, depth, fog, lighting, texture, and color state before drawing to avoid top-left/scaled-frame artifacts.
-- Main-menu startup timer adds the last measured startup duration to the main menu branding when enabled.
-- Custom Main Menu startup overlay injection uses screen object width/height reflection with SRG/MCP fallback rather than direct-only field names.
-
-Live MeatballCraft posture:
-
-- Main-menu startup timer is enabled.
-- `gpom.worldLoadingScreen.enabled=true` is the documented/live value and the custom world-loading mixins are registered again in `gpom.mod.mixin.json`.
-- Non-HEI probes are disabled.
-- Forge's startup screen must not be disabled.
-
-Risk level: low to medium. Visual-only code should fail closed and never alter registries, networking, saves, or world generation.
+Previously JVM-only GPOM options are listed in the Additional Early Options section of `gpom-early.properties`. Values are applied during core-plugin startup. A JVM argument for the same key takes precedence. HEI tooltip indexing is enabled by default, and `gpom.hei.disableTooltipSearchIndex=true` disables it. Blank optional overrides retain the original per-component behavior.
 
 ## Startup and Runtime Profilers
 
@@ -579,39 +529,9 @@ Ownership note:
 
 Risk level: medium. Patches are narrow and version/shape checked, but they touch portal linking and client-world lifecycle.
 
-## Baubles, Aether, and Cosmetic Armor Side Slots
+## Baubles, Aether, and Cosmetic Armor side slots
 
-Feature area: inventory QoL.
-
-Key config:
-
-```properties
-gpom.baubles.sideSlots.enabled=false
-gpom.baubles.sideSlots.visibleRows=7
-gpom.baubles.sideSlots.columns=2
-gpom.baubles.sideSlots.preferRight=false
-gpom.baubles.sideSlots.shiftRightClickEquip=true
-gpom.baubles.sideSlots.aether.enabled=false
-gpom.baubles.sideSlots.cosmeticArmor.enabled=false
-gpom.baubles.sideSlots.deepProbe.enabled=true
-```
-
-Capabilities:
-
-- Adds real handler-backed Baubles slots to the vanilla player inventory container on both logical sides so server/client slot counts stay symmetric.
-- Slots stay hidden until the GPOM side panel opens.
-- The Baubles keybind and Baubles inventory button open the vanilla inventory with the GPOM side panel visible.
-- Creative players keep the real creative inventory screen; side-rail slots stay hidden unless explicitly open.
-- Supports paging and configurable row/column layout.
-- Shift-left quick-equip runs only while the rail is open and only from normal inventory/hotbar slots.
-- Optional Aether Legacy accessory slots can be appended to the same rail using Aether's native slot validation and icons.
-- Optional CosmeticArmorReworked armor slots can be appended to the same rail with server-routed slot writes to avoid ghost stacks.
-- Side-rail normal pickup is server-authoritative. The client sends only GPOM's side-rail packet tagged with the original empty-cursor/occupied-slot intent; the server validates the side-rail slot, extracts through `Slot.decrStackSize`, calls `Slot.onTake`, and syncs the cursor. This avoids vanilla `windowClick` races and preserves Forge/Baubles item-handler semantics for wrappers such as BringMeTheRings. Shift-click extraction remains on the same server packet path.
-- Deep side-rail probes can log client click intent, resolved rail identity, cursor state, server slot resolution, mutation results, and rejection reasons under `[GPOM Baubles Probe]`.
-- CosmeticArmorReworked per-bauble visibility toggles are synced to rail positions and hidden when the rail closes.
-- Common-side network registration first checks `Loader.isModLoaded("baubles")` and then invokes the Baubles bridge reflectively so packs without Baubles can still load GPOM.
-
-Risk level: medium. Container slot count and packet symmetry are critical; keep this disabled by default for broad packs.
+Improved Legacy owns the paged inventory rail, slot placement, key binding and server-validated accessory operations. Its configuration includes optional Aether and Cosmetic Armor slots. [Feature inventory](IMPROVED_LEGACY_MIGRATION.md)
 
 ## Crafting Safety
 
@@ -640,18 +560,16 @@ Feature area: crafting QoL.
 Key config:
 
 ```properties
-gpom.jecalculation.pinnedCraftOverlay.enabled=true
-gpom.jecalculation.fuzzyVolatileItemNbt.enabled=true
+improvedlegacy.jecFuzzyVolatileNbt=true
+improvedlegacy.jecPinnedCraftOverlay=true
 ```
 
 Capabilities:
 
-- Adds a pin button to Just Enough Calculation's craft screen.
-- When pinned, renders JEC's crafting calculator as a compact draggable mini-window over normal container screens.
-- Persists the mini-window open/closed state and manually dragged position across client relaunches in `config/gpom-jecalculation-overlay.properties`.
+- Improved Legacy optionally fuzzy-matches JEC item labels with volatile item NBT/capability data through JEC 3.2.7's `LItemStack` implementation. Its `jecFuzzyVolatileNbt` config defaults off. The constructor hook uses a pseudo mixin, so JEC is not required at startup.
+- Improved Legacy also adds a pin toggle to JEC's craft screen and a draggable compact `IGui` calculator over normal container screens. It uses JEC's public `JecaGui`/`IGui` surface; a few SRG-pinned accessors preserve vanilla GUI state, and a JEC-version-specific invoker refreshes package-private recipe state. GPOM's overlay and config key have been removed.
 - Routes clicks, scroll, and key input only while the pointer/input belongs to the overlay bounds.
-- Uses reflection and optional bridges so it no-ops when JEC is absent or internals change.
-- Fuzzy volatile item NBT support lets JEC compare volatile-NBT stacks more usefully for craft planning.
+- The JEC integration is loaded only when JEC is installed and the Improved Legacy config enables it. Fuzzy matching defaults off; the overlay defaults off.
 
 Risk level: low to medium. Client-only UI; should fail closed.
 
@@ -662,19 +580,18 @@ Feature area: map QoL and memory cleanup.
 Key config:
 
 ```properties
-gpom.journeymap.waypointDimensionDropup.enabled=true
+improvedlegacy.journeyMapWaypointDimensionDropup=true
 gpom.journeymap.cleanupLeaks=true
 gpom.journeymap.cleanupLeaksOnDimensionHandoff=false
 ```
 
 Capabilities:
 
-- Replaces the waypoint manager's dimension cycling button with a scrollable dropup selector.
-- Right-clicking a dimension row pins or unpins it directly under All Dimensions and keeps the ordered pin list across game restarts. Right-clicking All Dimensions clears the list.
-- Writes JourneyMap's existing selected-dimension field and refreshes through JourneyMap's own filtering path.
-- Cleans retained JourneyMap client world references on unload/disconnect; `loadWorld` handoff cleanup is opt-in and suppressed by default for death/respawn safety.
+- Improved Legacy replaces the waypoint manager's dimension cycling control with a scrollable dropup. Right-click a dimension row to pin/unpin it; ordered pins appear directly under All Dimensions and persist across launches.
+- Improved Legacy uses the visible JourneyMap dimension button from Forge’s GUI initialization event and updates the selected provider through a version-specific integration.
+- GPOM retains JourneyMap world-reference cleanup on unload/disconnect as a compatibility fix; `loadWorld` handoff cleanup stays opt-in for death/respawn safety.
 
-Risk level: low to medium. Reflection-only optional integration; registration checks JourneyMap classes before subscribing events.
+Risk level: low to medium. Client UI integration is gated by JourneyMap presence and Improved Legacy config; no runtime validation yet.
 
 ## Framed Block and Rendering Compatibility
 
@@ -721,8 +638,8 @@ Capabilities:
 
 - Thaumonomicon inventory detection fallback can trigger missing first-step/thaumonomicon state when the normal trigger fails.
 - Research reload/debug command work existed during investigation but was removed once no longer needed.
-- Thaumcraft HEI research-click bridge can open the relevant recipe/category path from required-research hints where possible.
-- Salis Mundus HEI recipe support is provided through the GPOM HEI QoL plugin path.
+- Improved Legacy now handles HEI missing-research clicks and opens the corresponding Thaumcraft research category.
+- Salis Mundus HEI recipe support moved to Improved Legacy and uses public NBT methods.
 - Thaumcraft aspect cache investigation added safer refresh behavior around itemstack aspect lookup where values were stale.
 - Research recovery and client probes check `Loader.isModLoaded("thaumcraft")` before event registration.
 
@@ -915,7 +832,7 @@ Implemented or configured mod-specific paths include:
 - NuclearCraft manufactory/log-crafting result caches and optional fast metal recipes.
 - OpenComputers settings cache, fast Lua architecture selection, and optional call/integration profilers.
 - Railcraft lazy item conditions, module-container deferral controls, and lazy cart config.
-- RandomThings/QuantumThings improved runic dust editor with mapping-safe runtime interaction hooks.
+- Improved Legacy owns the Random Things rune editor, connected rendering, brush and pattern tools.
 - Scannable redundant config ore-cache rebuild skip and negative ore-cache id guard.
 - LoliASM thread-safe crash-state registry replacement.
 
@@ -942,7 +859,6 @@ gpom.railcraft.deferModuleIC2Containers=false
 gpom.railcraft.deferModuleContainers=false
 gpom.railcraft.deferSelectedModuleContainers=false
 gpom.railcraft.lazyCartConfig=false
-gpom.randomThings.improvedRunicDust.enabled=true
 gpom.scannable.skipRedundantConfigOreCacheRebuilds=true
 gpom.scannable.skipNegativeOreCacheIds=true
 gpom.loliasm.threadSafeStatefulRegistry=true

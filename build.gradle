@@ -53,7 +53,6 @@ dependencies {
     compileOnly modJarDependency('HadEnoughItems_1.12.2-4.28.1.jar', 'mezz.jei:jei_1.12.2:4.16.1.302')
     compileOnly modJarDependency('ae2-uel-v0.56.5.jar', 'curse.maven:ae2-extended-life-570458:5378163')
     compileOnly modJarDependency('AbyssalCraft-1.12.2-1.11.2.jar', 'curse.maven:abyssalcraft-53686:6922627')
-    compileOnly modJarDependency('Baubles-1.12-1.5.2.jar', 'curse.maven:baubles-227083:2518667')
     compileOnly workspaceModJarDependency('sfm-1.12.2-4.1.0.jar', 'curse.maven:super-factory-manager-unofficial-backport-sfm-ub-1394832:7492878')
     compileOnly workspaceModJarDependency('Botania r1.10-364.4.jar', 'curse.maven:botania-225643:3330934')
     compileOnly workspaceModJarDependency('Thaumcraft-1.12.2-6.1.BETA26.jar', 'curse.maven:thaumcraft-223628:2629023')

@@ -4,6 +4,8 @@ General Purpose Optimization Mod, or GPOM, is a Minecraft 1.12.2 Cleanroom/Forge
 
 The repository README is intentionally short. The maintained public feature and configuration details live in docs so this file does not drift from the supported profile.
 
+Player-facing quality-of-life features are distributed in the separate Improved Legacy project. See the [migration inventory](docs/IMPROVED_LEGACY_MIGRATION.md).
+
 ## Documentation
 
 - [Feature catalog](docs/FEATURE_CATALOG.md): maintained inventory of GPOM features, config model, risk levels, and pack-specific compatibility notes.

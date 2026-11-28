@@ -136,8 +136,6 @@ public final class GpomEarlyConfig {
         DEFAULTS.setProperty("gpom.logging.fmlScheduler.enabled", "false");
         DEFAULTS.setProperty("gpom.logging.optimizationInfo.enabled", "false");
         DEFAULTS.setProperty("gpom.logging.cacheInfo.enabled", "false");
-        DEFAULTS.setProperty("gpom.logging.worldLoadingScreenDiagnostics.enabled", "false");
-        DEFAULTS.setProperty("gpom.logging.baublesInfo.enabled", "false");
         DEFAULTS.setProperty("gpom.logging.sfmInfo.enabled", "false");
         DEFAULTS.setProperty("gpom.logging.asyncProbeLogs.enabled", "false");
         DEFAULTS.setProperty("gpom.logging.asyncProbeLogs.queueSize", "32768");
@@ -169,14 +167,6 @@ public final class GpomEarlyConfig {
         DEFAULTS.setProperty("gpom.startupProfiler.probeHighVolumeEventBusPosts", "false");
         DEFAULTS.setProperty("gpom.startupProfiler.probePrefixAllowlist", "");
         DEFAULTS.setProperty("gpom.startupProfiler.topCount", "40");
-        DEFAULTS.setProperty("gpom.startupProfiler.postPreInitProgressBars", "false");
-        DEFAULTS.setProperty("gpom.startupProfiler.postPreInitProgressSteps", "96");
-        DEFAULTS.setProperty("gpom.earlySplash.enabled", "true");
-        DEFAULTS.setProperty("gpom.earlySplash.packName", "MeatballCraft");
-        DEFAULTS.setProperty("gpom.worldLoadingScreen.enabled", "true");
-        DEFAULTS.setProperty("gpom.worldLoadingScreen.firstWorldRenderTimeoutMillis", "60000");
-        DEFAULTS.setProperty("gpom.mainMenuWorldScreenshot.enabled", "false");
-        DEFAULTS.setProperty("gpom.mainMenuWorldScreenshot.maxWidth", "1920");
         DEFAULTS.setProperty("gpom.worldLifecycleProfiler.enabled", "false");
         DEFAULTS.setProperty("gpom.worldLifecycleProfiler.forceGcBeforeSnapshots", "false");
         DEFAULTS.setProperty("gpom.worldLifecycleProfiler.delayedSnapshotMillis", "2000,10000,25000");
@@ -227,26 +217,6 @@ public final class GpomEarlyConfig {
         DEFAULTS.setProperty("gpom.performance.existingChunkPrefetch.distanceChunks", "2");
         DEFAULTS.setProperty("gpom.performance.existingChunkPrefetch.minimumSpeed", "0.12");
         DEFAULTS.setProperty("gpom.performance.existingChunkPrefetch.maxOutstanding", "8");
-        DEFAULTS.setProperty("gpom.jecalculation.pinnedCraftOverlay.enabled", "false");
-        DEFAULTS.setProperty("gpom.jecalculation.fuzzyVolatileItemNbt.enabled", "false");
-        DEFAULTS.setProperty("gpom.hei.extendedCraftingLowerTierTransfer.enabled", "false");
-        DEFAULTS.setProperty("gpom.hei.draconicFusionTransfer.enabled", "false");
-        DEFAULTS.setProperty("gpom.hei.craftableRecipesFirst.enabled", "false");
-        DEFAULTS.setProperty("gpom.hei.wootMobDropsCategory.enabled", "true");
-        DEFAULTS.setProperty("gpom.hei.wootLootTableExtraction.enabled", "false");
-        DEFAULTS.setProperty("gpom.hei.wootLootTableExtraction.workers", "0");
-        DEFAULTS.setProperty("gpom.hei.wootUnsupportedFunctionLearning.enabled", "false");
-        DEFAULTS.setProperty("gpom.hei.wootUnsupportedFunctionLearning.parallelBoxes", "1");
-        DEFAULTS.setProperty("gpom.journeymap.waypointDimensionDropup.enabled", "false");
-        DEFAULTS.setProperty("gpom.mainMenuStartupTime.enabled", "false");
-        DEFAULTS.setProperty("gpom.baubles.sideSlots.enabled", "false");
-        DEFAULTS.setProperty("gpom.baubles.sideSlots.visibleRows", "7");
-        DEFAULTS.setProperty("gpom.baubles.sideSlots.columns", "4");
-        DEFAULTS.setProperty("gpom.baubles.sideSlots.preferRight", "false");
-        DEFAULTS.setProperty("gpom.baubles.sideSlots.shiftRightClickEquip", "false");
-        DEFAULTS.setProperty("gpom.baubles.sideSlots.aether.enabled", "false");
-        DEFAULTS.setProperty("gpom.baubles.sideSlots.cosmeticArmor.enabled", "false");
-        DEFAULTS.setProperty("gpom.baubles.sideSlots.deepProbe.enabled", "false");
         DEFAULTS.setProperty("gpom.loliasm.threadSafeStatefulRegistry", "true");
         DEFAULTS.setProperty("gpom.codeChickenLib.repairNullModelErrorState", "true");
         DEFAULTS.setProperty("gpom.wirelessRedstone.skipNullServerAddonsWorldTick.enabled", "true");
@@ -287,8 +257,6 @@ public final class GpomEarlyConfig {
         DEFAULTS.setProperty("gpom.scannable.skipNegativeOreCacheIds", "true");
         DEFAULTS.setProperty("gpom.dankStorage.portablePickupSync.enabled", "true");
         DEFAULTS.setProperty("gpom.torohealth.syncCombatHealth.enabled", "true");
-        DEFAULTS.setProperty("gpom.randomThings.improvedRunicDust.enabled", "false");
-        DEFAULTS.setProperty("gpom.randomThings.improvedRunicDust.guiProbe.enabled", "false");
         DEFAULTS.setProperty("gpom.tileEntity.missingMappingSaveGuard.enabled", "true");
         DEFAULTS.setProperty("gpom.tileEntity.missingMappingSaveGuard.writeKnownFallbackIds", "true");
         DEFAULTS.setProperty("gpom.actuallyAdditions.repairMissingTileEntityMappings", "true");
@@ -386,8 +354,6 @@ public final class GpomEarlyConfig {
         DEFAULTS.setProperty("gpom.registry.parallelRegisterEvents.deepDiagnostics", "false");
         DEFAULTS.setProperty("gpom.preInitHighSinkCallProfiler", "false");
         DEFAULTS.setProperty("gpom.postPreInitTopCallProfiler", "false");
-        DEFAULTS.setProperty("gpom.hei.recipeProgressBar.enabled", "true");
-        DEFAULTS.setProperty("gpom.hei.recipeProgressBar.stepSize", "256");
         DEFAULTS.setProperty("gpom.hei.searchWorkers", "1");
         DEFAULTS.setProperty("gpom.hei.fastPreInitPluginDiscovery.enabled", "true");
         DEFAULTS.setProperty("gpom.hei.fastPreInitPluginDiscovery.workers", "4");
@@ -419,8 +385,117 @@ public final class GpomEarlyConfig {
         DEFAULTS.setProperty("gpom.hei.fastThermalTransposerContainers.enabled", "true");
         DEFAULTS.setProperty("gpom.hei.thermalTransposerContainerCache.enabled", "true");
         DEFAULTS.setProperty("gpom.hei.hotMethodProfiler", "false");
-        DEFAULTS.setProperty("gpom.hei.parallelPluginRegistration.denylist", "mezz.jei.plugins.jei.JEIInternalPlugin,mezz.jei.plugins.modsupport.ModSupportPlugin,com.luna.gpom.compat.hei.GpomHeiQoLPlugin,lumien.randomthings.handler.compability.jei.RandomThingsPlugin,com.blakebr0.mysticalagradditions.compat.jei.CompatJEI");
+        DEFAULTS.setProperty("gpom.hei.parallelPluginRegistration.denylist", "mezz.jei.plugins.jei.JEIInternalPlugin,mezz.jei.plugins.modsupport.ModSupportPlugin,lumien.randomthings.handler.compability.jei.RandomThingsPlugin,com.blakebr0.mysticalagradditions.compat.jei.CompatJEI");
         DEFAULTS.setProperty("gpom.hei.pluginProfiler", "false");
+
+        // Early options previously available only through JVM properties.
+        DEFAULTS.setProperty("gpom.fml.registrySerialization", "");
+        DEFAULTS.setProperty("gpom.abyssalcraft.fastCraftingStack", "true");
+        DEFAULTS.setProperty("gpom.abyssalcraft.lazyNecroIconVerify", "true");
+        DEFAULTS.setProperty("gpom.abyssalcraftNecroCallProfiler", "false");
+        DEFAULTS.setProperty("gpom.aoa3.lazyStructures", "true");
+        DEFAULTS.setProperty("gpom.aoa3FastClientEventRegistration", "true");
+        DEFAULTS.setProperty("gpom.aoa3FastConfigSync", "true");
+        DEFAULTS.setProperty("gpom.aoa3LazyClientEventHandlers", "true");
+        DEFAULTS.setProperty("gpom.aoaJerCallProfiler", "false");
+        DEFAULTS.setProperty("gpom.aoaStructureDetailProfiler", "false");
+        DEFAULTS.setProperty("gpom.aquaacrobatics.deferPreinitReload", "true");
+        DEFAULTS.setProperty("gpom.astralSorceryCallProfiler", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.blockConstructorProfiler", "false");
+        DEFAULTS.setProperty("gpom.betweenlands.blockFieldAccessProfiler", "false");
+        DEFAULTS.setProperty("gpom.betweenlands.deferAmbienceRegistryPreInit", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.deferBlockItemCreation", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.deferBlockRegistrationToRegistryEvent", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.deferClientEntityRenderersToInit", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.deferEntityRegistrationToBlockRegistryEvent", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.deferHerbloreReloadToInit", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.deferItemRegistrationToRegistryEvent", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.deferModelRegistryPreInit", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.deferParticleStitchers", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.deferSoundRegistryPreInit", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.directBlockRegistryPreInit", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.directItemRegistryPreInit", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.fastEntityRegistration", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.lazyBlockConstruction", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.lazyBlockFieldAccessors", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.lazyClientEntityRenderers", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.lazyClientTileRenderers", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.safeItemTileRenderers", "true");
+        DEFAULTS.setProperty("gpom.betweenlands.skipImmediateShaderReload", "true");
+        DEFAULTS.setProperty("gpom.betweenlandsProfiler", "true");
+        DEFAULTS.setProperty("gpom.buildcraft.deferGuideReload", "true");
+        DEFAULTS.setProperty("gpom.citnbt.deferPreinitReload", "true");
+        DEFAULTS.setProperty("gpom.clientPackets.suppressNullPlayerEarlySync", "true");
+        DEFAULTS.setProperty("gpom.crafttweaker.fastRecipeRemoval", "true");
+        DEFAULTS.setProperty("gpom.enderio.fastAlloyLookup", "true");
+        DEFAULTS.setProperty("gpom.enderio.fastAlloyLookup.threshold", "0");
+        DEFAULTS.setProperty("gpom.enderioAlloyCallProfiler", "false");
+        DEFAULTS.setProperty("gpom.enderioImcCallProfiler", "false");
+        DEFAULTS.setProperty("gpom.enderioImcProfiler", "true");
+        DEFAULTS.setProperty("gpom.forge.fastEventSubscriptionTransformer", "false");
+        DEFAULTS.setProperty("gpom.hammercore.constructionOptimizations", "true");
+        DEFAULTS.setProperty("gpom.hammercore.disableModSourceNetworkCheck", "true");
+        DEFAULTS.setProperty("gpom.hei.asyncTooltipSearch", "false");
+        DEFAULTS.setProperty("gpom.hei.creativeTabsOnlyItemEnumeration", "true");
+        DEFAULTS.setProperty("gpom.hei.deferSearchBlock", "false");
+        DEFAULTS.setProperty("gpom.hei.disableTooltipSearchIndex", "false");
+        DEFAULTS.setProperty("gpom.hei.fastEnderIOTank", "true");
+        DEFAULTS.setProperty("gpom.hei.fastEnvironmentalTechVoidMiner", "true");
+        DEFAULTS.setProperty("gpom.hei.fastExtraTreesLumbermill", "true");
+        DEFAULTS.setProperty("gpom.hei.fastFallbackSubtypes", "true");
+        DEFAULTS.setProperty("gpom.hei.fastFluidHandlerItemEnumeration", "true");
+        DEFAULTS.setProperty("gpom.hei.fastJerEnchantments", "true");
+        DEFAULTS.setProperty("gpom.hei.fastJerLootReflection", "true");
+        DEFAULTS.setProperty("gpom.hei.fastJerVillagers", "true");
+        DEFAULTS.setProperty("gpom.hei.fastKnownRuntimeRecipes", "true");
+        DEFAULTS.setProperty("gpom.hei.fastOpenComputersDocRecipes", "true");
+        DEFAULTS.setProperty("gpom.hei.fastThermalTransposerContainers", "true");
+        DEFAULTS.setProperty("gpom.hei.itemStackListCache", "true");
+        DEFAULTS.setProperty("gpom.hei.logRegistryOnlyItems", "true");
+        DEFAULTS.setProperty("gpom.hei.logRegistryOnlyItems.max", "250");
+        DEFAULTS.setProperty("gpom.hei.parallelSearchBuild", "false");
+        DEFAULTS.setProperty("gpom.hei.skipPluginProgress", "true");
+        DEFAULTS.setProperty("gpom.hei.skipRecipeProgress", "true");
+        DEFAULTS.setProperty("gpom.hei.skipSearchProgress", "true");
+        DEFAULTS.setProperty("gpom.heiProfiler", "true");
+        DEFAULTS.setProperty("gpom.immersiveengineering.deferManualIndex", "true");
+        DEFAULTS.setProperty("gpom.immersiveengineering.lazyManualCraftingPages", "true");
+        DEFAULTS.setProperty("gpom.initPhaseDeepProfiler", "true");
+        DEFAULTS.setProperty("gpom.libvulpes.lazyProductBlockLists", "true");
+        DEFAULTS.setProperty("gpom.loliasm.statefulPruneInterval", "1024");
+        DEFAULTS.setProperty("gpom.loliasm.statefulPruneSize", "4096");
+        DEFAULTS.setProperty("gpom.mm.cacheManifest", "true");
+        DEFAULTS.setProperty("gpom.mm.lazyStructureCache", "true");
+        DEFAULTS.setProperty("gpom.mmProfiler", "true");
+        DEFAULTS.setProperty("gpom.postInitTopCallProfiler", "true");
+        DEFAULTS.setProperty("gpom.postInitTopModProfiler", "true");
+        DEFAULTS.setProperty("gpom.railcraftProfiler", "true");
+        DEFAULTS.setProperty("gpom.randomThings.tolerateRenderUtilsAoLinkageError", "true");
+        DEFAULTS.setProperty("gpom.reborncore.fastTechRebornTileRegistration", "true");
+        DEFAULTS.setProperty("gpom.renderlib.nullCapsTimerFix", "true");
+        DEFAULTS.setProperty("gpom.resourceLoadOrder", "true");
+        DEFAULTS.setProperty("gpom.resourceLoadOrder.topCount", "12");
+        DEFAULTS.setProperty("gpom.startupProfiler.detailThresholdMs", "100");
+        DEFAULTS.setProperty("gpom.startupProfiler.phaseDigestCount", "3");
+        DEFAULTS.setProperty("gpom.startupProfiler.probeLogs", "true");
+        DEFAULTS.setProperty("gpom.startupProfiler.probeThresholdMs", "25");
+        DEFAULTS.setProperty("gpom.startupProfiler.progressBars", "false");
+        DEFAULTS.setProperty("gpom.startupProfiler.stackSampler", "true");
+        DEFAULTS.setProperty("gpom.startupProfiler.stackSamplerFrames", "32");
+        DEFAULTS.setProperty("gpom.startupProfiler.stackSamplerIntervalMs", "1000");
+        DEFAULTS.setProperty("gpom.startupProfiler.stackSamplerThresholdMs", "500");
+        DEFAULTS.setProperty("gpom.startupProfiler.wallDigestCount", "8");
+        DEFAULTS.setProperty("gpom.techreborn.fastIndustrialSawmillMatching", "true");
+        DEFAULTS.setProperty("gpom.techrebornProfiler", "true");
+        DEFAULTS.setProperty("gpom.thaumcraft.generatedAspectCache", "true");
+        DEFAULTS.setProperty("gpom.thaumcraft.recipeOutputIndex", "");
+        DEFAULTS.setProperty("gpom.thaumcraftClientProbeLogLimit", "80");
+        DEFAULTS.setProperty("gpom.thaumcraftProfiler", "true");
+        DEFAULTS.setProperty("gpom.thaumcraftProfiler.aspectEvents", "false");
+        DEFAULTS.setProperty("gpom.thaumcraftRecoveryLogLimit", "24");
+        DEFAULTS.setProperty("gpom.thermalexpansion.fastSawmillCraftingResult", "true");
+        DEFAULTS.setProperty("gpom.ucw.deferPreinitReload", "true");
+        DEFAULTS.setProperty("gpom.ucw.suppressTextureStitchStdout", "true");
 
         VALUES.putAll(DEFAULTS);
         load();
@@ -588,39 +663,6 @@ public final class GpomEarlyConfig {
         return booleanValue("fml.parallel.loadComplete.dag.enabled");
     }
 
-    public static boolean heiExtendedCraftingLowerTierTransferEnabled() {
-        return booleanValue("gpom.hei.extendedCraftingLowerTierTransfer.enabled");
-    }
-
-    public static boolean heiDraconicFusionTransferEnabled() {
-        return booleanValue("gpom.hei.draconicFusionTransfer.enabled");
-    }
-
-    public static boolean heiCraftableRecipesFirstEnabled() {
-        return booleanValue("gpom.hei.craftableRecipesFirst.enabled");
-    }
-
-    public static boolean heiWootMobDropsCategoryEnabled() {
-        return booleanValue("gpom.hei.wootMobDropsCategory.enabled");
-    }
-
-    public static boolean heiWootLootTableExtractionEnabled() {
-        return booleanValue("gpom.hei.wootLootTableExtraction.enabled");
-    }
-
-    public static int heiWootLootTableExtractionWorkers() {
-        return Math.max(0, intValue("gpom.hei.wootLootTableExtraction.workers", 0));
-    }
-
-    public static boolean heiWootUnsupportedFunctionLearningEnabled() {
-        return booleanValue("gpom.hei.wootUnsupportedFunctionLearning.enabled");
-    }
-
-    public static int heiWootUnsupportedFunctionLearningParallelBoxes() {
-        return Math.max(1, Math.min(8,
-                intValue("gpom.hei.wootUnsupportedFunctionLearning.parallelBoxes", 1)));
-    }
-
     private static void load() {
         File file = configFile();
         ensureDefaultFile(file);
@@ -750,15 +792,7 @@ public final class GpomEarlyConfig {
                 "gpom.construction.lazyAutomaticSubscriberMethodScan.enabled",
                 "gpom.forge.eventBus.skipLegacyForceClassLoadingProbe.enabled"
         );
-        writeSection(writer, "HEI QoL", "Client-side Had Enough Items integration tweaks. These only register when the relevant target mod is loaded.",
-                "gpom.hei.extendedCraftingLowerTierTransfer.enabled",
-                "gpom.hei.draconicFusionTransfer.enabled",
-                "gpom.hei.craftableRecipesFirst.enabled",
-                "gpom.hei.wootMobDropsCategory.enabled",
-                "gpom.hei.wootLootTableExtraction.enabled",
-                "gpom.hei.wootLootTableExtraction.workers",
-                "gpom.hei.wootUnsupportedFunctionLearning.enabled",
-                "gpom.hei.wootUnsupportedFunctionLearning.parallelBoxes"
+        writeSection(writer, "HEI Performance", "Woot data extraction and learning controls used by GPOM's optional loot-analysis pipeline."
         );
         writeSection(writer, "Crafting Safety", "Fail-closed guards for recipe implementations that crash when previewed or consumed from synthetic crafting inventories such as ME terminals and ProjectEX arcane tablets.",
                 "gpom.crafting.safeBrokenRecipePreview.enabled"
@@ -768,8 +802,6 @@ public final class GpomEarlyConfig {
                 "gpom.logging.fmlScheduler.enabled",
                 "gpom.logging.optimizationInfo.enabled",
                 "gpom.logging.cacheInfo.enabled",
-                "gpom.logging.worldLoadingScreenDiagnostics.enabled",
-                "gpom.logging.baublesInfo.enabled",
                 "gpom.logging.sfmInfo.enabled",
                 "gpom.logging.asyncProbeLogs.enabled",
                 "gpom.logging.asyncProbeLogs.queueSize"
@@ -799,28 +831,7 @@ public final class GpomEarlyConfig {
                 "gpom.startupProfiler.probeLogs.enabled",
                 "gpom.startupProfiler.probeHighVolumeEventBusPosts",
                 "gpom.startupProfiler.probePrefixAllowlist",
-                "gpom.startupProfiler.topCount",
-                "gpom.startupProfiler.postPreInitProgressBars",
-                "gpom.startupProfiler.postPreInitProgressSteps"
-        );
-        writeSection(writer, "Client Loading UI", "Optional client-only UI additions for early startup, world entry, and the main menu startup time display.",
-                "gpom.earlySplash.enabled",
-                "gpom.earlySplash.packName",
-                "gpom.worldLoadingScreen.enabled",
-                "gpom.worldLoadingScreen.firstWorldRenderTimeoutMillis",
-                "gpom.mainMenuWorldScreenshot.enabled",
-                "gpom.mainMenuWorldScreenshot.maxWidth",
-                "gpom.mainMenuStartupTime.enabled"
-        );
-        writeSection(writer, "Baubles UI", "Optional client-side Baubles inventory layout that moves Bauble slots to a Curios-like side rail and keeps quick-equip validated on the server.",
-                "gpom.baubles.sideSlots.enabled",
-                "gpom.baubles.sideSlots.visibleRows",
-                "gpom.baubles.sideSlots.columns",
-                "gpom.baubles.sideSlots.preferRight",
-                "gpom.baubles.sideSlots.shiftRightClickEquip",
-                "gpom.baubles.sideSlots.aether.enabled",
-                "gpom.baubles.sideSlots.cosmeticArmor.enabled",
-                "gpom.baubles.sideSlots.deepProbe.enabled"
+                "gpom.startupProfiler.topCount"
         );
         writeSection(writer, "World Lifecycle Profiling", "World load, unload, and dimension-switch diagnostics for tracking retained client state and memory leaks.",
                 "gpom.worldLifecycleProfiler.enabled",
@@ -881,13 +892,6 @@ public final class GpomEarlyConfig {
                 "gpom.ae2.patternDiagnostics.logMismatchedOutputs",
                 "gpom.ae2.patternDiagnostics.skipRecipeFunctions"
         );
-        writeSection(writer, "JEC QoL", "Small client-side Just Enough Calculation interaction fixes. These remain no-op unless JEC is installed.",
-                "gpom.jecalculation.pinnedCraftOverlay.enabled",
-                "gpom.jecalculation.fuzzyVolatileItemNbt.enabled"
-        );
-        writeSection(writer, "JourneyMap QoL", "Small client-side JourneyMap interaction fixes. These remain no-op unless JourneyMap is installed.",
-                "gpom.journeymap.waypointDimensionDropup.enabled"
-        );
         writeSection(writer, "EnderIO Farmer", "Optional EnderIO Farming Station compatibility and harvest hardening. All three patches are disabled by default and remain no-op when their target mod is absent.",
                 "gpom.enderio.farmer.agricraftCropSticks.enabled",
                 "gpom.enderio.farmer.tinkersLuck.enabled",
@@ -940,8 +944,6 @@ public final class GpomEarlyConfig {
                 "gpom.scannable.skipNegativeOreCacheIds",
                 "gpom.dankStorage.portablePickupSync.enabled",
                 "gpom.torohealth.syncCombatHealth.enabled",
-                "gpom.randomThings.improvedRunicDust.enabled",
-                "gpom.randomThings.improvedRunicDust.guiProbe.enabled",
                 "gpom.tileEntity.missingMappingSaveGuard.enabled",
                 "gpom.tileEntity.missingMappingSaveGuard.writeKnownFallbackIds",
                 "gpom.actuallyAdditions.repairMissingTileEntityMappings",
@@ -1042,9 +1044,117 @@ public final class GpomEarlyConfig {
                 "gpom.preInitClassPrewarm.explicitClassesRespectInitializationPolicy",
                 "gpom.preInitClassPrewarm.explicitClasses"
         );
+        writeSection(writer, "Additional Early Options",
+                "Options previously configured through JVM properties. Existing JVM arguments take precedence.",
+                "gpom.fml.registrySerialization",
+                "gpom.abyssalcraft.fastCraftingStack",
+                "gpom.abyssalcraft.lazyNecroIconVerify",
+                "gpom.abyssalcraftNecroCallProfiler",
+                "gpom.aoa3.lazyStructures",
+                "gpom.aoa3FastClientEventRegistration",
+                "gpom.aoa3FastConfigSync",
+                "gpom.aoa3LazyClientEventHandlers",
+                "gpom.aoaJerCallProfiler",
+                "gpom.aoaStructureDetailProfiler",
+                "gpom.aquaacrobatics.deferPreinitReload",
+                "gpom.astralSorceryCallProfiler",
+                "gpom.betweenlands.blockConstructorProfiler",
+                "gpom.betweenlands.blockFieldAccessProfiler",
+                "gpom.betweenlands.deferAmbienceRegistryPreInit",
+                "gpom.betweenlands.deferBlockItemCreation",
+                "gpom.betweenlands.deferBlockRegistrationToRegistryEvent",
+                "gpom.betweenlands.deferClientEntityRenderersToInit",
+                "gpom.betweenlands.deferEntityRegistrationToBlockRegistryEvent",
+                "gpom.betweenlands.deferHerbloreReloadToInit",
+                "gpom.betweenlands.deferItemRegistrationToRegistryEvent",
+                "gpom.betweenlands.deferModelRegistryPreInit",
+                "gpom.betweenlands.deferParticleStitchers",
+                "gpom.betweenlands.deferSoundRegistryPreInit",
+                "gpom.betweenlands.directBlockRegistryPreInit",
+                "gpom.betweenlands.directItemRegistryPreInit",
+                "gpom.betweenlands.fastEntityRegistration",
+                "gpom.betweenlands.lazyBlockConstruction",
+                "gpom.betweenlands.lazyBlockFieldAccessors",
+                "gpom.betweenlands.lazyClientEntityRenderers",
+                "gpom.betweenlands.lazyClientTileRenderers",
+                "gpom.betweenlands.safeItemTileRenderers",
+                "gpom.betweenlands.skipImmediateShaderReload",
+                "gpom.betweenlandsProfiler",
+                "gpom.buildcraft.deferGuideReload",
+                "gpom.citnbt.deferPreinitReload",
+                "gpom.clientPackets.suppressNullPlayerEarlySync",
+                "gpom.crafttweaker.fastRecipeRemoval",
+                "gpom.enderio.fastAlloyLookup",
+                "gpom.enderio.fastAlloyLookup.threshold",
+                "gpom.enderioAlloyCallProfiler",
+                "gpom.enderioImcCallProfiler",
+                "gpom.enderioImcProfiler",
+                "gpom.forge.fastEventSubscriptionTransformer",
+                "gpom.hammercore.constructionOptimizations",
+                "gpom.hammercore.disableModSourceNetworkCheck",
+                "gpom.hei.asyncTooltipSearch",
+                "gpom.hei.creativeTabsOnlyItemEnumeration",
+                "gpom.hei.deferSearchBlock",
+                "gpom.hei.disableTooltipSearchIndex",
+                "gpom.hei.fastEnderIOTank",
+                "gpom.hei.fastEnvironmentalTechVoidMiner",
+                "gpom.hei.fastExtraTreesLumbermill",
+                "gpom.hei.fastFallbackSubtypes",
+                "gpom.hei.fastFluidHandlerItemEnumeration",
+                "gpom.hei.fastJerEnchantments",
+                "gpom.hei.fastJerLootReflection",
+                "gpom.hei.fastJerVillagers",
+                "gpom.hei.fastKnownRuntimeRecipes",
+                "gpom.hei.fastOpenComputersDocRecipes",
+                "gpom.hei.fastThermalTransposerContainers",
+                "gpom.hei.itemStackListCache",
+                "gpom.hei.logRegistryOnlyItems",
+                "gpom.hei.logRegistryOnlyItems.max",
+                "gpom.hei.parallelSearchBuild",
+                "gpom.hei.skipPluginProgress",
+                "gpom.hei.skipRecipeProgress",
+                "gpom.hei.skipSearchProgress",
+                "gpom.heiProfiler",
+                "gpom.immersiveengineering.deferManualIndex",
+                "gpom.immersiveengineering.lazyManualCraftingPages",
+                "gpom.initPhaseDeepProfiler",
+                "gpom.libvulpes.lazyProductBlockLists",
+                "gpom.loliasm.statefulPruneInterval",
+                "gpom.loliasm.statefulPruneSize",
+                "gpom.mm.cacheManifest",
+                "gpom.mm.lazyStructureCache",
+                "gpom.mmProfiler",
+                "gpom.postInitTopCallProfiler",
+                "gpom.postInitTopModProfiler",
+                "gpom.railcraftProfiler",
+                "gpom.randomThings.tolerateRenderUtilsAoLinkageError",
+                "gpom.reborncore.fastTechRebornTileRegistration",
+                "gpom.renderlib.nullCapsTimerFix",
+                "gpom.resourceLoadOrder",
+                "gpom.resourceLoadOrder.topCount",
+                "gpom.startupProfiler.detailThresholdMs",
+                "gpom.startupProfiler.phaseDigestCount",
+                "gpom.startupProfiler.probeLogs",
+                "gpom.startupProfiler.probeThresholdMs",
+                "gpom.startupProfiler.progressBars",
+                "gpom.startupProfiler.stackSampler",
+                "gpom.startupProfiler.stackSamplerFrames",
+                "gpom.startupProfiler.stackSamplerIntervalMs",
+                "gpom.startupProfiler.stackSamplerThresholdMs",
+                "gpom.startupProfiler.wallDigestCount",
+                "gpom.techreborn.fastIndustrialSawmillMatching",
+                "gpom.techrebornProfiler",
+                "gpom.thaumcraft.generatedAspectCache",
+                "gpom.thaumcraft.recipeOutputIndex",
+                "gpom.thaumcraftClientProbeLogLimit",
+                "gpom.thaumcraftProfiler",
+                "gpom.thaumcraftProfiler.aspectEvents",
+                "gpom.thaumcraftRecoveryLogLimit",
+                "gpom.thermalexpansion.fastSawmillCraftingResult",
+                "gpom.ucw.deferPreinitReload",
+                "gpom.ucw.suppressTextureStitchStdout"
+        );
         writeSection(writer, "HEI Progress And Search", "HEI client startup helpers that keep recipe ingestion visible and replace the single search worker with a bounded pool.",
-                "gpom.hei.recipeProgressBar.enabled",
-                "gpom.hei.recipeProgressBar.stepSize",
                 "gpom.hei.searchWorkers"
         );
         writeSection(writer, "HEI Plugin Parallelism", "Experimental worker dispatch for allowlisted HEI plugin registration calls. Empty allowlist means no plugin registration is threaded.",
@@ -1201,10 +1311,6 @@ public final class GpomEarlyConfig {
                 return "Enables one-time informational lines from optimization installers and exact-version fast paths.";
             case "gpom.logging.cacheInfo.enabled":
                 return "Enables cache hit, miss, invalidation, and persistence lines for GPOM input-validated caches.";
-            case "gpom.logging.worldLoadingScreenDiagnostics.enabled":
-                return "Enables one-shot GPOM world-loading overlay diagnostics such as start, first-render, and skipped-render reasons.";
-            case "gpom.logging.baublesInfo.enabled":
-                return "Enables informational GPOM Baubles side-slot lines. Warnings remain available through the main GPOM logger.";
             case "gpom.logging.sfmInfo.enabled":
                 return "Enables informational GPOM Super Factory Manager lightweight-search-cache lines. Warnings remain available through the main GPOM logger.";
             case "gpom.logging.asyncProbeLogs.enabled":
@@ -1267,22 +1373,6 @@ public final class GpomEarlyConfig {
                 return "Comma-separated probe name prefixes to record and log. Empty records every probe; use HEI to keep only Had Enough Items probes.";
             case "gpom.startupProfiler.topCount":
                 return "Number of top mods/probes included in startup profiler summaries.";
-            case "gpom.startupProfiler.postPreInitProgressBars":
-                return "Shows a coarse Forge loading bar during the long post-PreInit registry transition.";
-            case "gpom.startupProfiler.postPreInitProgressSteps":
-                return "Step budget for the GPOM post-PreInit loading bar. Raise this if the UI reaches the maximum before the transition ends.";
-            case "gpom.earlySplash.enabled":
-                return "Shows GPOM's isolated early splash window before Minecraft creates its own display.";
-            case "gpom.earlySplash.packName":
-                return "Display label shown on the early splash window footer.";
-            case "gpom.worldLoadingScreen.enabled":
-                return "Shows GPOM's passive world-entry overlay during blank or early-0% world join periods.";
-            case "gpom.worldLoadingScreen.firstWorldRenderTimeoutMillis":
-                return "Maximum time to keep the world-entry overlay visible while waiting for the first rendered terrain frame. Set 0 to disable the timeout.";
-            case "gpom.mainMenuWorldScreenshot.enabled":
-                return "Captures the last rendered world frame when leaving a world or closing the game, then uses it as a static main-menu background instead of the vanilla panorama.";
-            case "gpom.mainMenuWorldScreenshot.maxWidth":
-                return "Maximum stored width for the captured main-menu world screenshot. Set 0 to store the full framebuffer size.";
             case "gpom.worldLifecycleProfiler.enabled":
                 return "Logs client world load, unload, and dimension-switch memory/state snapshots.";
             case "gpom.worldLifecycleProfiler.forceGcBeforeSnapshots":
@@ -1345,44 +1435,6 @@ public final class GpomEarlyConfig {
                 return "Caches tile classes that lack AE2's optional bdlib power() method so export buses do not repeat the same failed reflection lookup.";
             case "gpom.performance.hammerCoreItemColorNegativeLookupCache.enabled":
                 return "Caches HammerLib's optional Quark ColorRunes class and method lookup so an absent Quark install does not throw once per enchanted-item color query.";
-            case "gpom.jecalculation.pinnedCraftOverlay.enabled":
-                return "Adds a client-only pinned Just Enough Calculation craft overlay to normal container screens, with a GPOM pin toggle on JEC's craft screen. No-ops when JEC is absent.";
-            case "gpom.jecalculation.fuzzyVolatileItemNbt.enabled":
-                return "Lets JEC match saved recipe outputs with volatile item NBT or Forge capability payloads, fixing calculator misses for charged/capability-backed outputs such as jetpacks.";
-            case "gpom.hei.extendedCraftingLowerTierTransfer.enabled":
-                return "Adds HEI transfer buttons for lower-tier ExtendedCrafting table recipes in higher-tier table GUIs, mapping the lower recipe into the centered sub-grid.";
-            case "gpom.hei.draconicFusionTransfer.enabled":
-                return "Adds a HEI transfer button for Draconic Evolution Fusion Crafting that stages catalyst and injector ingredients through a server-validated packet.";
-            case "gpom.hei.craftableRecipesFirst.enabled":
-                return "Sorts HEI recipe views so recipes whose item inputs are present in the player inventory appear first. Non-item requirements are ignored.";
-            case "gpom.hei.wootMobDropsCategory.enabled":
-                return "Adds a Woot-only HEI category with cached learned drops, factory shard bonuses, Blood Magic upgrade outputs and scaling, Looting data, and required farm tiers. No-ops when Woot is absent.";
-            case "gpom.hei.wootLootTableExtraction.enabled":
-                return "Fills unknown Woot HEI drops from final Forge loot tables before HEI registration without spawning or killing mobs. Requires Woot and JER; learned Woot results remain authoritative.";
-            case "gpom.hei.wootLootTableExtraction.workers":
-                return "Worker count for immutable Woot loot-table traversal. Entity construction and Forge table loading always remain on the registration thread; 0 chooses a bounded automatic value.";
-            case "gpom.hei.wootUnsupportedFunctionLearning.enabled":
-                return "While a world is running, time-slices Woot's real Tartarus fake-kill pipeline for only mobs whose final loot tables contain functions GPOM cannot statically interpret. Results are saved to Woot's loot.json for the next HEI rebuild.";
-            case "gpom.hei.wootUnsupportedFunctionLearning.parallelBoxes":
-                return "Number of Woot Tartarus spawn boxes sampled in parallel each server tick for unsupported-function mobs. Capped at 8; higher values finish sooner but increase tick load.";
-            case "gpom.mainMenuStartupTime.enabled":
-                return "Draws the last measured startup duration in the top-right corner of the main menu.";
-            case "gpom.baubles.sideSlots.enabled":
-                return "Repositions Baubles' expanded-inventory slots into a side rail and enables support hooks for extra Bauble slots. Requires Baubles.";
-            case "gpom.baubles.sideSlots.visibleRows":
-                return "Number of Bauble slot rows visible per side-rail page.";
-            case "gpom.baubles.sideSlots.columns":
-                return "Number of Bauble slot columns shown per side-rail page; page size is visibleRows * columns.";
-            case "gpom.baubles.sideSlots.preferRight":
-                return "When true, places the Baubles side rail to the right if there is screen space; false keeps the Curios-style left-side rail.";
-            case "gpom.baubles.sideSlots.shiftRightClickEquip":
-                return "Allows Shift+clicking a supported accessory stack while the side rail is open to quick-equip it through server-validated GPOM handling.";
-            case "gpom.baubles.sideSlots.aether.enabled":
-                return "Adds The Aether accessory slots to the same Baubles side rail when Aether Legacy is loaded. Requires gpom.baubles.sideSlots.enabled.";
-            case "gpom.baubles.sideSlots.cosmeticArmor.enabled":
-                return "Adds Cosmetic Armor Reworked armor slots to the same Baubles side rail when Cosmetic Armor Reworked is loaded. Requires gpom.baubles.sideSlots.enabled.";
-            case "gpom.baubles.sideSlots.deepProbe.enabled":
-                return "Logs client and server side-rail click resolution, slot state, cursor state, and rejection reasons for debugging failed Baubles/Curios-style clicks.";
             case "gpom.loliasm.threadSafeStatefulRegistry":
                 return "Replaces LoliASM's crash-state registry with a concurrent set and prunes cleared weak references from BufferBuilder churn.";
             case "gpom.codeChickenLib.repairNullModelErrorState":
@@ -1449,8 +1501,6 @@ public final class GpomEarlyConfig {
                 return "Rewrites Blockcraftery copied-block model layer checks to use Forge canRenderInLayer. Automatically skipped when AUSM is installed, because AUSM owns shader render-layer routing.";
             case "gpom.blockcraftery.doubleSlopes.enabled":
                 return "Allows two complementary Blockcraftery framed slopes to share one block and carry independent materials. The optional second half is stored in GPOM NBT and no-ops when Blockcraftery is absent.";
-            case "gpom.journeymap.waypointDimensionDropup.enabled":
-                return "Replaces JourneyMap's waypoint-manager dimension cycling button with a scrollable dropup selector; right-click dimension rows to maintain an ordered pin list near the top across game restarts. No-op when JourneyMap is absent.";
             case "gpom.journeymap.cleanupLeaks":
                 return "Reflectively clears JourneyMap client world/task/chunk/render caches on client world unload and disconnect. Minecraft loadWorld handoff cleanup is gated by gpom.journeymap.cleanupLeaksOnDimensionHandoff. No-op when JourneyMap is absent.";
             case "gpom.journeymap.cleanupLeaksOnDimensionHandoff":
@@ -1463,10 +1513,6 @@ public final class GpomEarlyConfig {
                 return "Allows Dank Storage portable danks to keep auto-pickup active while their GUI is open and refreshes the open container from the item NBT before slot sync. No-op when Dank Storage is absent.";
             case "gpom.torohealth.syncCombatHealth.enabled":
                 return "Sends a tiny server-to-attacker health packet after combat damage so ToroHealth's top-left target bar does not keep stale client health at range. No-op when ToroHealth is absent.";
-            case "gpom.randomThings.improvedRunicDust.enabled":
-                return "Enables GPOM's optional QuantumThings/RandomThings improved runic dust editor and placement/rendering layer. Per-rune values are edited in game with shift right-click and stored in gpom-rune-dust.properties.";
-            case "gpom.randomThings.improvedRunicDust.guiProbe.enabled":
-                return "Logs targeted Improved Runic Dust GUI open/init/draw/button coordinates and draws a high-contrast diagnostic background while investigating invisible screens.";
             case "gpom.tileEntity.missingMappingSaveGuard.enabled":
                 return "Intercepts vanilla TileEntity NBT id writes when a class-to-id mapping is missing. Known repair hooks run first so chunk sends/saves do not crash or silently skip tile persistence.";
             case "gpom.tileEntity.missingMappingSaveGuard.writeKnownFallbackIds":
@@ -1661,10 +1707,6 @@ public final class GpomEarlyConfig {
                 return "Enables exact-version deep PreInit profilers for current high-sink mods.";
             case "gpom.postPreInitTopCallProfiler":
                 return "Enables exact-version deep post-PreInit registry-transition profilers for current high-sink handlers.";
-            case "gpom.hei.recipeProgressBar.enabled":
-                return "Shows a coarse GPOM progress bar while HEI consumes parsed recipes into its registry.";
-            case "gpom.hei.recipeProgressBar.stepSize":
-                return "Number of HEI recipe registrations between progress updates.";
             case "gpom.hei.searchWorkers":
                 return "Worker count for HEI search indexing. 0 lets GPOM choose an automatic bounded pool size.";
             case "gpom.hei.fastPreInitPluginDiscovery.enabled":
@@ -1731,12 +1773,333 @@ public final class GpomEarlyConfig {
                 return "Enables verbose HEI plugin startup profiler transformer logs. Keep disabled for the default speed profile.";
             case "gpom.hei.hotMethodProfiler":
                 return "Enables verbose HEI hot-method profiler transformer logs. Keep disabled for the default speed profile.";
+            case "gpom.hei.disableTooltipSearchIndex":
+                return "Disables HEI tooltip indexing. Set false to allow tooltip searches.";
+            case "gpom.fml.registrySerialization":
+                return "Optional legacy override for registry serialization. Leave blank to use fml.parallel.registrySerialization.enabled.";
+            case "gpom.thaumcraft.recipeOutputIndex":
+                return "Optional override for the Thaumcraft recipe output index. Blank preserves existing per-component defaults.";
+            case "gpom.abyssalcraft.fastCraftingStack":
+                return "Controls abyssalcraft / fast Crafting Stack.";
+            case "gpom.abyssalcraft.lazyNecroIconVerify":
+                return "Controls abyssalcraft / lazy Necro Icon Verify.";
+            case "gpom.abyssalcraftNecroCallProfiler":
+                return "Controls abyssalcraft Necro Call Profiler.";
+            case "gpom.aoa3.lazyStructures":
+                return "Controls aoa3 / lazy Structures.";
+            case "gpom.aoa3FastClientEventRegistration":
+                return "Controls aoa3 Fast Client Event Registration.";
+            case "gpom.aoa3FastConfigSync":
+                return "Controls aoa3 Fast Config Sync.";
+            case "gpom.aoa3LazyClientEventHandlers":
+                return "Controls aoa3 Lazy Client Event Handlers.";
+            case "gpom.aoaJerCallProfiler":
+                return "Controls aoa Jer Call Profiler.";
+            case "gpom.aoaStructureDetailProfiler":
+                return "Controls aoa Structure Detail Profiler.";
+            case "gpom.aquaacrobatics.deferPreinitReload":
+                return "Controls aquaacrobatics / defer Preinit Reload.";
+            case "gpom.astralSorceryCallProfiler":
+                return "Controls astral Sorcery Call Profiler.";
+            case "gpom.betweenlands.blockConstructorProfiler":
+                return "Controls betweenlands / block Constructor Profiler.";
+            case "gpom.betweenlands.blockFieldAccessProfiler":
+                return "Controls betweenlands / block Field Access Profiler.";
+            case "gpom.betweenlands.deferAmbienceRegistryPreInit":
+                return "Controls betweenlands / defer Ambience Registry Pre Init.";
+            case "gpom.betweenlands.deferBlockItemCreation":
+                return "Controls betweenlands / defer Block Item Creation.";
+            case "gpom.betweenlands.deferBlockRegistrationToRegistryEvent":
+                return "Controls betweenlands / defer Block Registration To Registry Event.";
+            case "gpom.betweenlands.deferClientEntityRenderersToInit":
+                return "Controls betweenlands / defer Client Entity Renderers To Init.";
+            case "gpom.betweenlands.deferEntityRegistrationToBlockRegistryEvent":
+                return "Controls betweenlands / defer Entity Registration To Block Registry Event.";
+            case "gpom.betweenlands.deferHerbloreReloadToInit":
+                return "Controls betweenlands / defer Herblore Reload To Init.";
+            case "gpom.betweenlands.deferItemRegistrationToRegistryEvent":
+                return "Controls betweenlands / defer Item Registration To Registry Event.";
+            case "gpom.betweenlands.deferModelRegistryPreInit":
+                return "Controls betweenlands / defer Model Registry Pre Init.";
+            case "gpom.betweenlands.deferParticleStitchers":
+                return "Controls betweenlands / defer Particle Stitchers.";
+            case "gpom.betweenlands.deferSoundRegistryPreInit":
+                return "Controls betweenlands / defer Sound Registry Pre Init.";
+            case "gpom.betweenlands.directBlockRegistryPreInit":
+                return "Controls betweenlands / direct Block Registry Pre Init.";
+            case "gpom.betweenlands.directItemRegistryPreInit":
+                return "Controls betweenlands / direct Item Registry Pre Init.";
+            case "gpom.betweenlands.fastEntityRegistration":
+                return "Controls betweenlands / fast Entity Registration.";
+            case "gpom.betweenlands.lazyBlockConstruction":
+                return "Controls betweenlands / lazy Block Construction.";
+            case "gpom.betweenlands.lazyBlockFieldAccessors":
+                return "Controls betweenlands / lazy Block Field Accessors.";
+            case "gpom.betweenlands.lazyClientEntityRenderers":
+                return "Controls betweenlands / lazy Client Entity Renderers.";
+            case "gpom.betweenlands.lazyClientTileRenderers":
+                return "Controls betweenlands / lazy Client Tile Renderers.";
+            case "gpom.betweenlands.safeItemTileRenderers":
+                return "Controls betweenlands / safe Item Tile Renderers.";
+            case "gpom.betweenlands.skipImmediateShaderReload":
+                return "Controls betweenlands / skip Immediate Shader Reload.";
+            case "gpom.betweenlandsProfiler":
+                return "Controls betweenlands Profiler.";
+            case "gpom.buildcraft.deferGuideReload":
+                return "Controls buildcraft / defer Guide Reload.";
+            case "gpom.citnbt.deferPreinitReload":
+                return "Controls citnbt / defer Preinit Reload.";
+            case "gpom.clientPackets.suppressNullPlayerEarlySync":
+                return "Controls client Packets / suppress Null Player Early Sync.";
+            case "gpom.crafttweaker.fastRecipeRemoval":
+                return "Controls crafttweaker / fast Recipe Removal.";
+            case "gpom.enderio.fastAlloyLookup":
+                return "Controls enderio / fast Alloy Lookup.";
+            case "gpom.enderio.fastAlloyLookup.threshold":
+                return "Controls enderio / fast Alloy Lookup / threshold.";
+            case "gpom.enderioAlloyCallProfiler":
+                return "Controls enderio Alloy Call Profiler.";
+            case "gpom.enderioImcCallProfiler":
+                return "Controls enderio Imc Call Profiler.";
+            case "gpom.enderioImcProfiler":
+                return "Controls enderio Imc Profiler.";
+            case "gpom.forge.fastEventSubscriptionTransformer":
+                return "Controls forge / fast Event Subscription Transformer.";
+            case "gpom.hammercore.constructionOptimizations":
+                return "Controls hammercore / construction Optimizations.";
+            case "gpom.hammercore.disableModSourceNetworkCheck":
+                return "Controls hammercore / disable Mod Source Network Check.";
+            case "gpom.hei.asyncTooltipSearch":
+                return "Controls hei / async Tooltip Search.";
+            case "gpom.hei.creativeTabsOnlyItemEnumeration":
+                return "Controls hei / creative Tabs Only Item Enumeration.";
+            case "gpom.hei.deferSearchBlock":
+                return "Controls hei / defer Search Block.";
+            case "gpom.hei.fastEnderIOTank":
+                return "Controls hei / fast Ender IOTank.";
+            case "gpom.hei.fastEnvironmentalTechVoidMiner":
+                return "Controls hei / fast Environmental Tech Void Miner.";
+            case "gpom.hei.fastExtraTreesLumbermill":
+                return "Controls hei / fast Extra Trees Lumbermill.";
+            case "gpom.hei.fastFallbackSubtypes":
+                return "Controls hei / fast Fallback Subtypes.";
+            case "gpom.hei.fastFluidHandlerItemEnumeration":
+                return "Controls hei / fast Fluid Handler Item Enumeration.";
+            case "gpom.hei.fastJerEnchantments":
+                return "Controls hei / fast Jer Enchantments.";
+            case "gpom.hei.fastJerLootReflection":
+                return "Controls hei / fast Jer Loot Reflection.";
+            case "gpom.hei.fastJerVillagers":
+                return "Controls hei / fast Jer Villagers.";
+            case "gpom.hei.fastKnownRuntimeRecipes":
+                return "Controls hei / fast Known Runtime Recipes.";
+            case "gpom.hei.fastOpenComputersDocRecipes":
+                return "Controls hei / fast Open Computers Doc Recipes.";
+            case "gpom.hei.fastThermalTransposerContainers":
+                return "Controls hei / fast Thermal Transposer Containers.";
+            case "gpom.hei.itemStackListCache":
+                return "Controls hei / item Stack List Cache.";
+            case "gpom.hei.logRegistryOnlyItems":
+                return "Controls hei / log Registry Only Items.";
+            case "gpom.hei.logRegistryOnlyItems.max":
+                return "Controls hei / log Registry Only Items / max.";
+            case "gpom.hei.parallelSearchBuild":
+                return "Controls hei / parallel Search Build.";
+            case "gpom.hei.skipPluginProgress":
+                return "Controls hei / skip Plugin Progress.";
+            case "gpom.hei.skipRecipeProgress":
+                return "Controls hei / skip Recipe Progress.";
+            case "gpom.hei.skipSearchProgress":
+                return "Controls hei / skip Search Progress.";
+            case "gpom.heiProfiler":
+                return "Controls hei Profiler.";
+            case "gpom.immersiveengineering.deferManualIndex":
+                return "Controls immersiveengineering / defer Manual Index.";
+            case "gpom.immersiveengineering.lazyManualCraftingPages":
+                return "Controls immersiveengineering / lazy Manual Crafting Pages.";
+            case "gpom.initPhaseDeepProfiler":
+                return "Controls init Phase Deep Profiler.";
+            case "gpom.libvulpes.lazyProductBlockLists":
+                return "Controls libvulpes / lazy Product Block Lists.";
+            case "gpom.loliasm.statefulPruneInterval":
+                return "Controls loliasm / stateful Prune Interval.";
+            case "gpom.loliasm.statefulPruneSize":
+                return "Controls loliasm / stateful Prune Size.";
+            case "gpom.mm.cacheManifest":
+                return "Controls mm / cache Manifest.";
+            case "gpom.mm.lazyStructureCache":
+                return "Controls mm / lazy Structure Cache.";
+            case "gpom.mmProfiler":
+                return "Controls mm Profiler.";
+            case "gpom.postInitTopCallProfiler":
+                return "Controls post Init Top Call Profiler.";
+            case "gpom.postInitTopModProfiler":
+                return "Controls post Init Top Mod Profiler.";
+            case "gpom.railcraftProfiler":
+                return "Controls railcraft Profiler.";
+            case "gpom.randomThings.tolerateRenderUtilsAoLinkageError":
+                return "Controls random Things / tolerate Render Utils Ao Linkage Error.";
+            case "gpom.reborncore.fastTechRebornTileRegistration":
+                return "Controls reborncore / fast Tech Reborn Tile Registration.";
+            case "gpom.renderlib.nullCapsTimerFix":
+                return "Controls renderlib / null Caps Timer Fix.";
+            case "gpom.resourceLoadOrder":
+                return "Controls resource Load Order.";
+            case "gpom.resourceLoadOrder.topCount":
+                return "Controls resource Load Order / top Count.";
+            case "gpom.startupProfiler.detailThresholdMs":
+                return "Controls startup Profiler / detail Threshold Ms.";
+            case "gpom.startupProfiler.phaseDigestCount":
+                return "Controls startup Profiler / phase Digest Count.";
+            case "gpom.startupProfiler.probeLogs":
+                return "Controls startup Profiler / probe Logs.";
+            case "gpom.startupProfiler.probeThresholdMs":
+                return "Controls startup Profiler / probe Threshold Ms.";
+            case "gpom.startupProfiler.progressBars":
+                return "Controls startup Profiler / progress Bars.";
+            case "gpom.startupProfiler.stackSampler":
+                return "Controls startup Profiler / stack Sampler.";
+            case "gpom.startupProfiler.stackSamplerFrames":
+                return "Controls startup Profiler / stack Sampler Frames.";
+            case "gpom.startupProfiler.stackSamplerIntervalMs":
+                return "Controls startup Profiler / stack Sampler Interval Ms.";
+            case "gpom.startupProfiler.stackSamplerThresholdMs":
+                return "Controls startup Profiler / stack Sampler Threshold Ms.";
+            case "gpom.startupProfiler.wallDigestCount":
+                return "Controls startup Profiler / wall Digest Count.";
+            case "gpom.techreborn.fastIndustrialSawmillMatching":
+                return "Controls techreborn / fast Industrial Sawmill Matching.";
+            case "gpom.techrebornProfiler":
+                return "Controls techreborn Profiler.";
+            case "gpom.thaumcraft.generatedAspectCache":
+                return "Controls thaumcraft / generated Aspect Cache.";
+            case "gpom.thaumcraftClientProbeLogLimit":
+                return "Controls thaumcraft Client Probe Log Limit.";
+            case "gpom.thaumcraftProfiler":
+                return "Controls thaumcraft Profiler.";
+            case "gpom.thaumcraftProfiler.aspectEvents":
+                return "Controls thaumcraft Profiler / aspect Events.";
+            case "gpom.thaumcraftRecoveryLogLimit":
+                return "Controls thaumcraft Recovery Log Limit.";
+            case "gpom.thermalexpansion.fastSawmillCraftingResult":
+                return "Controls thermalexpansion / fast Sawmill Crafting Result.";
+            case "gpom.ucw.deferPreinitReload":
+                return "Controls ucw / defer Preinit Reload.";
+            case "gpom.ucw.suppressTextureStitchStdout":
+                return "Controls ucw / suppress Texture Stitch Stdout.";
             default:
                 return "No description is available for this key; keep the default unless you are testing this option.";
         }
     }
 
     private static void applyEarlySystemProperties() {
+        copyOptionalSystemProperty("gpom.fml.registrySerialization");
+        copySystemPropertyIfAbsent("gpom.abyssalcraft.fastCraftingStack");
+        copySystemPropertyIfAbsent("gpom.abyssalcraft.lazyNecroIconVerify");
+        copySystemPropertyIfAbsent("gpom.abyssalcraftNecroCallProfiler");
+        copySystemPropertyIfAbsent("gpom.aoa3.lazyStructures");
+        copySystemPropertyIfAbsent("gpom.aoa3FastClientEventRegistration");
+        copySystemPropertyIfAbsent("gpom.aoa3FastConfigSync");
+        copySystemPropertyIfAbsent("gpom.aoa3LazyClientEventHandlers");
+        copySystemPropertyIfAbsent("gpom.aoaJerCallProfiler");
+        copySystemPropertyIfAbsent("gpom.aoaStructureDetailProfiler");
+        copySystemPropertyIfAbsent("gpom.aquaacrobatics.deferPreinitReload");
+        copySystemPropertyIfAbsent("gpom.astralSorceryCallProfiler");
+        copySystemPropertyIfAbsent("gpom.betweenlands.blockConstructorProfiler");
+        copySystemPropertyIfAbsent("gpom.betweenlands.blockFieldAccessProfiler");
+        copySystemPropertyIfAbsent("gpom.betweenlands.deferAmbienceRegistryPreInit");
+        copySystemPropertyIfAbsent("gpom.betweenlands.deferBlockItemCreation");
+        copySystemPropertyIfAbsent("gpom.betweenlands.deferBlockRegistrationToRegistryEvent");
+        copySystemPropertyIfAbsent("gpom.betweenlands.deferClientEntityRenderersToInit");
+        copySystemPropertyIfAbsent("gpom.betweenlands.deferEntityRegistrationToBlockRegistryEvent");
+        copySystemPropertyIfAbsent("gpom.betweenlands.deferHerbloreReloadToInit");
+        copySystemPropertyIfAbsent("gpom.betweenlands.deferItemRegistrationToRegistryEvent");
+        copySystemPropertyIfAbsent("gpom.betweenlands.deferModelRegistryPreInit");
+        copySystemPropertyIfAbsent("gpom.betweenlands.deferParticleStitchers");
+        copySystemPropertyIfAbsent("gpom.betweenlands.deferSoundRegistryPreInit");
+        copySystemPropertyIfAbsent("gpom.betweenlands.directBlockRegistryPreInit");
+        copySystemPropertyIfAbsent("gpom.betweenlands.directItemRegistryPreInit");
+        copySystemPropertyIfAbsent("gpom.betweenlands.fastEntityRegistration");
+        copySystemPropertyIfAbsent("gpom.betweenlands.lazyBlockConstruction");
+        copySystemPropertyIfAbsent("gpom.betweenlands.lazyBlockFieldAccessors");
+        copySystemPropertyIfAbsent("gpom.betweenlands.lazyClientEntityRenderers");
+        copySystemPropertyIfAbsent("gpom.betweenlands.lazyClientTileRenderers");
+        copySystemPropertyIfAbsent("gpom.betweenlands.safeItemTileRenderers");
+        copySystemPropertyIfAbsent("gpom.betweenlands.skipImmediateShaderReload");
+        copySystemPropertyIfAbsent("gpom.betweenlandsProfiler");
+        copySystemPropertyIfAbsent("gpom.buildcraft.deferGuideReload");
+        copySystemPropertyIfAbsent("gpom.citnbt.deferPreinitReload");
+        copySystemPropertyIfAbsent("gpom.clientPackets.suppressNullPlayerEarlySync");
+        copySystemPropertyIfAbsent("gpom.crafttweaker.fastRecipeRemoval");
+        copySystemPropertyIfAbsent("gpom.enderio.fastAlloyLookup");
+        copySystemPropertyIfAbsent("gpom.enderio.fastAlloyLookup.threshold");
+        copySystemPropertyIfAbsent("gpom.enderioAlloyCallProfiler");
+        copySystemPropertyIfAbsent("gpom.enderioImcCallProfiler");
+        copySystemPropertyIfAbsent("gpom.enderioImcProfiler");
+        copySystemPropertyIfAbsent("gpom.forge.fastEventSubscriptionTransformer");
+        copySystemPropertyIfAbsent("gpom.hammercore.constructionOptimizations");
+        copySystemPropertyIfAbsent("gpom.hammercore.disableModSourceNetworkCheck");
+        copySystemPropertyIfAbsent("gpom.hei.asyncTooltipSearch");
+        copySystemPropertyIfAbsent("gpom.hei.creativeTabsOnlyItemEnumeration");
+        copySystemPropertyIfAbsent("gpom.hei.deferSearchBlock");
+        copySystemPropertyIfAbsent("gpom.hei.disableTooltipSearchIndex");
+        copySystemPropertyIfAbsent("gpom.hei.fastEnderIOTank");
+        copySystemPropertyIfAbsent("gpom.hei.fastEnvironmentalTechVoidMiner");
+        copySystemPropertyIfAbsent("gpom.hei.fastExtraTreesLumbermill");
+        copySystemPropertyIfAbsent("gpom.hei.fastFallbackSubtypes");
+        copySystemPropertyIfAbsent("gpom.hei.fastFluidHandlerItemEnumeration");
+        copySystemPropertyIfAbsent("gpom.hei.fastJerEnchantments");
+        copySystemPropertyIfAbsent("gpom.hei.fastJerLootReflection");
+        copySystemPropertyIfAbsent("gpom.hei.fastJerVillagers");
+        copySystemPropertyIfAbsent("gpom.hei.fastKnownRuntimeRecipes");
+        copySystemPropertyIfAbsent("gpom.hei.fastOpenComputersDocRecipes");
+        copySystemPropertyIfAbsent("gpom.hei.fastThermalTransposerContainers");
+        copySystemPropertyIfAbsent("gpom.hei.itemStackListCache");
+        copySystemPropertyIfAbsent("gpom.hei.logRegistryOnlyItems");
+        copySystemPropertyIfAbsent("gpom.hei.logRegistryOnlyItems.max");
+        copySystemPropertyIfAbsent("gpom.hei.parallelSearchBuild");
+        copySystemPropertyIfAbsent("gpom.hei.skipPluginProgress");
+        copySystemPropertyIfAbsent("gpom.hei.skipRecipeProgress");
+        copySystemPropertyIfAbsent("gpom.hei.skipSearchProgress");
+        copySystemPropertyIfAbsent("gpom.heiProfiler");
+        copySystemPropertyIfAbsent("gpom.immersiveengineering.deferManualIndex");
+        copySystemPropertyIfAbsent("gpom.immersiveengineering.lazyManualCraftingPages");
+        copySystemPropertyIfAbsent("gpom.initPhaseDeepProfiler");
+        copySystemPropertyIfAbsent("gpom.libvulpes.lazyProductBlockLists");
+        copySystemPropertyIfAbsent("gpom.loliasm.statefulPruneInterval");
+        copySystemPropertyIfAbsent("gpom.loliasm.statefulPruneSize");
+        copySystemPropertyIfAbsent("gpom.mm.cacheManifest");
+        copySystemPropertyIfAbsent("gpom.mm.lazyStructureCache");
+        copySystemPropertyIfAbsent("gpom.mmProfiler");
+        copySystemPropertyIfAbsent("gpom.postInitTopCallProfiler");
+        copySystemPropertyIfAbsent("gpom.postInitTopModProfiler");
+        copySystemPropertyIfAbsent("gpom.railcraftProfiler");
+        copySystemPropertyIfAbsent("gpom.randomThings.tolerateRenderUtilsAoLinkageError");
+        copySystemPropertyIfAbsent("gpom.reborncore.fastTechRebornTileRegistration");
+        copySystemPropertyIfAbsent("gpom.renderlib.nullCapsTimerFix");
+        copySystemPropertyIfAbsent("gpom.resourceLoadOrder");
+        copySystemPropertyIfAbsent("gpom.resourceLoadOrder.topCount");
+        copySystemPropertyIfAbsent("gpom.startupProfiler.detailThresholdMs");
+        copySystemPropertyIfAbsent("gpom.startupProfiler.phaseDigestCount");
+        copySystemPropertyIfAbsent("gpom.startupProfiler.probeLogs");
+        copySystemPropertyIfAbsent("gpom.startupProfiler.probeThresholdMs");
+        copySystemPropertyIfAbsent("gpom.startupProfiler.progressBars");
+        copySystemPropertyIfAbsent("gpom.startupProfiler.stackSampler");
+        copySystemPropertyIfAbsent("gpom.startupProfiler.stackSamplerFrames");
+        copySystemPropertyIfAbsent("gpom.startupProfiler.stackSamplerIntervalMs");
+        copySystemPropertyIfAbsent("gpom.startupProfiler.stackSamplerThresholdMs");
+        copySystemPropertyIfAbsent("gpom.startupProfiler.wallDigestCount");
+        copySystemPropertyIfAbsent("gpom.techreborn.fastIndustrialSawmillMatching");
+        copySystemPropertyIfAbsent("gpom.techrebornProfiler");
+        copySystemPropertyIfAbsent("gpom.thaumcraft.generatedAspectCache");
+        copyOptionalSystemProperty("gpom.thaumcraft.recipeOutputIndex");
+        copySystemPropertyIfAbsent("gpom.thaumcraftClientProbeLogLimit");
+        copySystemPropertyIfAbsent("gpom.thaumcraftProfiler");
+        copySystemPropertyIfAbsent("gpom.thaumcraftProfiler.aspectEvents");
+        copySystemPropertyIfAbsent("gpom.thaumcraftRecoveryLogLimit");
+        copySystemPropertyIfAbsent("gpom.thermalexpansion.fastSawmillCraftingResult");
+        copySystemPropertyIfAbsent("gpom.ucw.deferPreinitReload");
+        copySystemPropertyIfAbsent("gpom.ucw.suppressTextureStitchStdout");
         copySystemPropertyIfAbsent("gpom.cacheInvalidation.denylist");
         copySystemPropertyIfAbsent("gpom.logging.asyncProbeLogs.enabled");
         copySystemPropertyIfAbsent("gpom.logging.asyncProbeLogs.queueSize");
@@ -1747,16 +2110,11 @@ public final class GpomEarlyConfig {
         copySystemPropertyIfAbsent("gpom.vintageFix.skipInvalidEarlyModelLoadPaths");
         copySystemPropertyIfAbsent("gpom.ctm.tolerateUnknownRenderLayer");
         copySystemPropertyIfAbsent("gpom.ctm.suppressTextureMetadataErrorSpam");
-        copySystemPropertyIfAbsent("gpom.hei.extendedCraftingLowerTierTransfer.enabled");
-        copySystemPropertyIfAbsent("gpom.hei.draconicFusionTransfer.enabled");
-        copySystemPropertyIfAbsent("gpom.hei.craftableRecipesFirst.enabled");
         copySystemPropertyIfAbsent("gpom.startupProfiler");
         copySystemPropertyIfAbsent("gpom.startupProfiler.logs.constructCriticalPath.enabled");
         copySystemPropertyIfAbsent("gpom.startupProfiler.topCount");
         copySystemPropertyIfAbsent("gpom.startupProfiler.probeHighVolumeEventBusPosts");
         copySystemPropertyIfAbsent("gpom.startupProfiler.probePrefixAllowlist");
-        copySystemPropertyIfAbsent("gpom.startupProfiler.postPreInitProgressBars");
-        copySystemPropertyIfAbsent("gpom.startupProfiler.postPreInitProgressSteps");
         copySystemPropertyIfAbsent("gpom.railcraftLazyItemConditions");
         copySystemPropertyIfAbsent("gpom.railcraft.deferModuleIC2Containers");
         copySystemPropertyIfAbsent("gpom.railcraft.deferModuleContainers");
@@ -1854,9 +2212,6 @@ public final class GpomEarlyConfig {
         copySystemPropertyIfAbsent("gpom.hei.thermalTransposerContainerCache.enabled");
         copySystemPropertyIfAbsent("gpom.hei.pluginProfiler");
         copySystemPropertyIfAbsent("gpom.hei.hotMethodProfiler");
-        copySystemPropertyIfAbsent("gpom.worldLoadingScreen.firstWorldRenderTimeoutMillis");
-        copySystemPropertyIfAbsent("gpom.mainMenuWorldScreenshot.enabled");
-        copySystemPropertyIfAbsent("gpom.mainMenuWorldScreenshot.maxWidth");
         copySystemPropertyIfAbsent("gpom.worldLifecycleProfiler.enabled");
         copySystemPropertyIfAbsent("gpom.worldLifecycleProfiler.forceGcBeforeSnapshots");
         copySystemPropertyIfAbsent("gpom.worldLifecycleProfiler.delayedSnapshotMillis");
@@ -1869,8 +2224,6 @@ public final class GpomEarlyConfig {
         copySystemPropertyIfAbsent("gpom.runtimeSinkProfiler.immediateSlowLogs.enabled");
         copySystemPropertyIfAbsent("gpom.runtimeSinkProfiler.forgeEvents.enabled");
         copySystemPropertyIfAbsent("gpom.runtimeSinkProfiler.forgeEvents.profileAll");
-        copySystemPropertyIfAbsent("gpom.logging.worldLoadingScreenDiagnostics.enabled");
-        copySystemPropertyIfAbsent("gpom.logging.baublesInfo.enabled");
         copySystemPropertyIfAbsent("gpom.logging.sfmInfo.enabled");
         copySystemPropertyIfAbsent("gpom.client.fastNotifyBlockUpdate.enabled");
         copySystemPropertyIfAbsent("gpom.client.dedupeRenderSectionUpdates.enabled");
@@ -1882,16 +2235,6 @@ public final class GpomEarlyConfig {
         copySystemPropertyIfAbsent("gpom.ae2.patternDiagnostics.maxFailures");
         copySystemPropertyIfAbsent("gpom.ae2.patternDiagnostics.logMismatchedOutputs");
         copySystemPropertyIfAbsent("gpom.ae2.patternDiagnostics.skipRecipeFunctions");
-        copySystemPropertyIfAbsent("gpom.jecalculation.pinnedCraftOverlay.enabled");
-        copySystemPropertyIfAbsent("gpom.jecalculation.fuzzyVolatileItemNbt.enabled");
-        copySystemPropertyIfAbsent("gpom.baubles.sideSlots.enabled");
-        copySystemPropertyIfAbsent("gpom.baubles.sideSlots.visibleRows");
-        copySystemPropertyIfAbsent("gpom.baubles.sideSlots.columns");
-        copySystemPropertyIfAbsent("gpom.baubles.sideSlots.preferRight");
-        copySystemPropertyIfAbsent("gpom.baubles.sideSlots.shiftRightClickEquip");
-        copySystemPropertyIfAbsent("gpom.baubles.sideSlots.aether.enabled");
-        copySystemPropertyIfAbsent("gpom.baubles.sideSlots.cosmeticArmor.enabled");
-        copySystemPropertyIfAbsent("gpom.baubles.sideSlots.deepProbe.enabled");
         copySystemPropertyIfAbsent("gpom.loliasm.threadSafeStatefulRegistry");
         copySystemPropertyIfAbsent("gpom.codeChickenLib.repairNullModelErrorState");
         copySystemPropertyIfAbsent("gpom.advancedRocketry.oxygenOverlayHandoffGuard.enabled");
@@ -1924,15 +2267,12 @@ public final class GpomEarlyConfig {
         copySystemPropertyIfAbsent("gpom.blockcraftery.parentMaterialOcclusion.enabled");
         copySystemPropertyIfAbsent("gpom.blockcraftery.modelRenderLayerCompat");
         copySystemPropertyIfAbsent("gpom.blockcraftery.doubleSlopes.enabled");
-        copySystemPropertyIfAbsent("gpom.journeymap.waypointDimensionDropup.enabled");
         copySystemPropertyIfAbsent("gpom.journeymap.cleanupLeaks");
         copySystemPropertyIfAbsent("gpom.journeymap.cleanupLeaksOnDimensionHandoff");
         copySystemPropertyIfAbsent("gpom.scannable.skipRedundantConfigOreCacheRebuilds");
         copySystemPropertyIfAbsent("gpom.scannable.skipNegativeOreCacheIds");
         copySystemPropertyIfAbsent("gpom.dankStorage.portablePickupSync.enabled");
         copySystemPropertyIfAbsent("gpom.torohealth.syncCombatHealth.enabled");
-        copySystemPropertyIfAbsent("gpom.randomThings.improvedRunicDust.enabled");
-        copySystemPropertyIfAbsent("gpom.randomThings.improvedRunicDust.guiProbe.enabled");
         copySystemPropertyIfAbsent("gpom.tileEntity.missingMappingSaveGuard.enabled");
         copySystemPropertyIfAbsent("gpom.tileEntity.missingMappingSaveGuard.writeKnownFallbackIds");
         copySystemPropertyIfAbsent("gpom.actuallyAdditions.repairMissingTileEntityMappings");
@@ -1957,6 +2297,13 @@ public final class GpomEarlyConfig {
         copySystemPropertyIfAbsent("gpom.sfm.customResources.botaniaMana.enabled");
         copySystemPropertyIfAbsent("gpom.sfm.customResources.thaumcraftAspects.enabled");
         copySystemPropertyIfAbsent("gpom.sfm.customResources.abyssalCraftPotentialEnergy.enabled");
+    }
+
+    private static void copyOptionalSystemProperty(String key) {
+        String value = VALUES.getProperty(key, "").trim();
+        if (!value.isEmpty() && System.getProperty(key) == null) {
+            System.setProperty(key, value);
+        }
     }
 
     private static void copySystemPropertyIfAbsent(String key) {
@@ -2007,14 +2354,6 @@ public final class GpomEarlyConfig {
 
     public static boolean cacheInfoLogsEnabled() {
         return gpomLoggingEnabled() && booleanValue("gpom.logging.cacheInfo.enabled");
-    }
-
-    public static boolean worldLoadingScreenDiagnosticLogsEnabled() {
-        return gpomLoggingEnabled() && booleanValue("gpom.logging.worldLoadingScreenDiagnostics.enabled");
-    }
-
-    public static boolean baublesInfoLogsEnabled() {
-        return gpomLoggingEnabled() && booleanValue("gpom.logging.baublesInfo.enabled");
     }
 
     public static boolean sfmInfoLogsEnabled() {
@@ -2105,38 +2444,6 @@ public final class GpomEarlyConfig {
 
     public static boolean startupProfilerHighVolumeEventBusPostProbesEnabled() {
         return booleanValue("gpom.startupProfiler.probeHighVolumeEventBusPosts");
-    }
-
-    public static boolean startupProfilerPostPreInitProgressBarsEnabled() {
-        return booleanValue("gpom.startupProfiler.postPreInitProgressBars");
-    }
-
-    public static int startupProfilerPostPreInitProgressSteps() {
-        return Math.max(18, intValue("gpom.startupProfiler.postPreInitProgressSteps", 96));
-    }
-
-    public static boolean earlySplashEnabled() {
-        return booleanValue("gpom.earlySplash.enabled");
-    }
-
-    public static String earlySplashPackName() {
-        return stringValue("gpom.earlySplash.packName", "Minecraft");
-    }
-
-    public static boolean worldLoadingScreenEnabled() {
-        return booleanValue("gpom.worldLoadingScreen.enabled");
-    }
-
-    public static int worldLoadingScreenFirstWorldRenderTimeoutMillis() {
-        return intValue("gpom.worldLoadingScreen.firstWorldRenderTimeoutMillis", 60000);
-    }
-
-    public static boolean mainMenuWorldScreenshotEnabled() {
-        return booleanValue("gpom.mainMenuWorldScreenshot.enabled");
-    }
-
-    public static int mainMenuWorldScreenshotMaxWidth() {
-        return intValue("gpom.mainMenuWorldScreenshot.maxWidth", 1920);
     }
 
     public static boolean fastNotifyBlockUpdateEnabled() {
@@ -2371,50 +2678,6 @@ public final class GpomEarlyConfig {
         return booleanValue("gpom.ae2.patternDiagnostics.skipRecipeFunctions");
     }
 
-    public static boolean jecalculationPinnedCraftOverlayEnabled() {
-        return booleanValue("gpom.jecalculation.pinnedCraftOverlay.enabled");
-    }
-
-    public static boolean jecalculationFuzzyVolatileItemNbtEnabled() {
-        return booleanValue("gpom.jecalculation.fuzzyVolatileItemNbt.enabled");
-    }
-
-    public static boolean mainMenuStartupTimeEnabled() {
-        return booleanValue("gpom.mainMenuStartupTime.enabled");
-    }
-
-    public static boolean baublesSideSlotsEnabled() {
-        return booleanValue("gpom.baubles.sideSlots.enabled");
-    }
-
-    public static int baublesSideSlotsVisibleRows() {
-        return Math.max(3, Math.min(12, intValue("gpom.baubles.sideSlots.visibleRows", 7)));
-    }
-
-    public static int baublesSideSlotsColumns() {
-        return Math.max(1, Math.min(6, intValue("gpom.baubles.sideSlots.columns", 2)));
-    }
-
-    public static boolean baublesSideSlotsPreferRight() {
-        return booleanValue("gpom.baubles.sideSlots.preferRight");
-    }
-
-    public static boolean baublesSideSlotsShiftRightClickEquipEnabled() {
-        return baublesSideSlotsEnabled() && booleanValue("gpom.baubles.sideSlots.shiftRightClickEquip");
-    }
-
-    public static boolean baublesSideSlotsAetherEnabled() {
-        return baublesSideSlotsEnabled() && booleanValue("gpom.baubles.sideSlots.aether.enabled");
-    }
-
-    public static boolean baublesSideSlotsCosmeticArmorEnabled() {
-        return baublesSideSlotsEnabled() && booleanValue("gpom.baubles.sideSlots.cosmeticArmor.enabled");
-    }
-
-    public static boolean baublesSideSlotsDeepProbeEnabled() {
-        return baublesSideSlotsEnabled() && booleanValue("gpom.baubles.sideSlots.deepProbe.enabled");
-    }
-
     public static boolean loliAsmThreadSafeStatefulRegistryEnabled() {
         return booleanValue("gpom.loliasm.threadSafeStatefulRegistry");
     }
@@ -2572,18 +2835,6 @@ public final class GpomEarlyConfig {
         return booleanValue("gpom.torohealth.syncCombatHealth.enabled");
     }
 
-    public static boolean randomThingsImprovedRunicDustEnabled() {
-        return booleanValue("gpom.randomThings.improvedRunicDust.enabled");
-    }
-
-    public static boolean randomThingsImprovedRunicDustGuiProbeEnabled() {
-        return booleanValue("gpom.randomThings.improvedRunicDust.guiProbe.enabled");
-    }
-
-    public static boolean journeyMapWaypointDimensionDropupEnabled() {
-        return booleanValue("gpom.journeymap.waypointDimensionDropup.enabled");
-    }
-
     public static boolean tileEntityMissingMappingSaveGuardEnabled() {
         return booleanValue("gpom.tileEntity.missingMappingSaveGuard.enabled");
     }
@@ -2714,14 +2965,6 @@ public final class GpomEarlyConfig {
 
     public static String preInitClassPrewarmExplicitClasses() {
         return stringValue("gpom.preInitClassPrewarm.explicitClasses", "");
-    }
-
-    public static boolean heiRecipeProgressBarEnabled() {
-        return booleanValue("gpom.hei.recipeProgressBar.enabled");
-    }
-
-    public static int heiRecipeProgressBarStepSize() {
-        return Math.max(1, intValue("gpom.hei.recipeProgressBar.stepSize", 256));
     }
 
     public static int heiSearchWorkers() {

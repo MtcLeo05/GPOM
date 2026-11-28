@@ -3,9 +3,6 @@ package com.luna.gpom.proxy;
 import com.luna.gpom.GPOM;
 import com.luna.gpom.compat.blockcraftery.BlockcrafteryOrphanFrameRecoveryEvents;
 import com.luna.gpom.compat.bloodmagic.BloodMagicWorldMapRecoveryEvents;
-import com.luna.gpom.compat.hei.HeiQuickCraftNetwork;
-import com.luna.gpom.compat.randomthings.RandomThingsRuneCommonEvents;
-import com.luna.gpom.compat.randomthings.RandomThingsRuneNetwork;
 import com.luna.gpom.compat.thaumcraft.ThaumcraftResearchRecoveryEvents;
 import com.luna.gpom.compat.torohealth.ToroHealthCombatHealthSync;
 import com.luna.gpom.config.GpomEarlyConfig;
@@ -18,11 +15,7 @@ import java.lang.reflect.Method;
 
 public class CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
-        registerBaublesSideSlotsNetwork();
         registerDankStoragePickupSync();
-        HeiQuickCraftNetwork.registerIfNeeded();
-        RandomThingsRuneCommonEvents.registerIfNeeded();
-        RandomThingsRuneNetwork.registerIfNeeded();
         ToroHealthCombatHealthSync.registerIfNeeded();
         registerSfmMagicalCapabilityIntegration();
         BlockcrafteryOrphanFrameRecoveryEvents.registerIfNeeded();
@@ -35,13 +28,6 @@ public class CommonProxy {
 
     public boolean isClient() {
         return false;
-    }
-
-    private static void registerBaublesSideSlotsNetwork() {
-        if (!GpomEarlyConfig.baublesSideSlotsEnabled() || !Loader.isModLoaded("baubles")) {
-            return;
-        }
-        invokeOptional("baubles", "com.luna.gpom.compat.baubles.BaublesSideSlotsNetwork", "registerIfEnabled");
     }
 
     private static void registerDankStoragePickupSync() {

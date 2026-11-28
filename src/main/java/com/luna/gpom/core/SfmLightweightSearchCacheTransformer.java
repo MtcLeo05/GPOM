@@ -22,11 +22,14 @@ public final class SfmLightweightSearchCacheTransformer implements IClassTransfo
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] basicClass) {
-        if (basicClass == null || GpomSide.isDedicatedServerLaunch() || !GpomEarlyConfig.sfmLightweightSearchCacheEnabled()) {
+        String className = transformedName != null ? transformedName : name;
+        if (basicClass == null || (!LOGIN_CLASS.equals(className) && !SEARCH_CLASS.equals(className))) {
+            return basicClass;
+        }
+        if (GpomSide.isDedicatedServerLaunch() || !GpomEarlyConfig.sfmLightweightSearchCacheEnabled()) {
             return basicClass;
         }
 
-        String className = transformedName != null ? transformedName : name;
         if (LOGIN_CLASS.equals(className)) {
             return patchLoginHandler(basicClass);
         }
